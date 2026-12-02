@@ -1,7 +1,17 @@
 // changelog.js
 
 var WHAT_CHANGED = [
-		{
+	{
+		version: "v2.2.0 [v1.1.0-RC for AlulaVerify]",
+		date: "November 28, 2026",
+		category: "Website",
+		title: "Incompatible Browsers/Devices Update",
+		changes: [
+			"Maylan, OT1C: Updated AlulaVerify to fallback to a safer PoW method for old browsers and/or devices.",
+			"Maylan, OT1C: Old browsers/devices should be able to proceed now!"
+		]
+	},
+	{
 		version: "v1.0.0",
 		date: "November 28, 2026",
 		category: "Project",
