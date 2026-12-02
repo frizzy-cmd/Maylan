@@ -2,6 +2,16 @@
 
 var WHAT_CHANGED = [
 	{
+		version: "v1.0.0-RC",
+		date: "November 28, 2026",
+		category: "Project",
+		title: "Ling Launcher Rewrite",
+		changes: [
+			"Maylan, OT1C: We've rewritten Ling Launcher from scratch! Instead of Python, it's Rust now. Yup. It's now a lot more stable, and has better performance.",
+			"This is a Release Candidate build! Bugs are to be expected, and if you find any, please report them to support.kipsite@gmail.com."
+		]
+	},
+	{
 		version: "v2.2.0 [v1.1.0-RC for AlulaVerify]",
 		date: "November 28, 2026",
 		category: "Website",

@@ -1,3 +1,120 @@
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# WARNING!
+# This file is NOT the current source code of the LingLauncher.exe.
+# The source code will remain closed temporarily until the next major update of the launcher, at which point it will be released to the public.
+
+# In this Rust rewrite, most functions have stayed the same. No need to worry about anything, also backwards-compatible with the old Python version.
+# If you still want to, you can email support.kipsite@gmail.com for the source code.
+
+# This file is NOT the current source code of the LingLauncher.exe.
+# The source code will remain closed temporarily until the next major update of the launcher, at which point it will be released to the public.
+
+# In this Rust rewrite, most functions have stayed the same. No need to worry about anything, also backwards-compatible with the old Python version.
+# If you still want to, you can email support.kipsite@gmail.com for the source code.
+
+# This file is NOT the current source code of the LingLauncher.exe.
+# The source code will remain closed temporarily until the next major update of the launcher, at which point it will be released to the public.
+
+# In this Rust rewrite, most functions have stayed the same. No need to worry about anything, also backwards-compatible with the old Python version.
+# If you still want to, you can email support.kipsite@gmail.com for the source code.
+
+# This file is NOT the current source code of the LingLauncher.exe.
+# The source code will remain closed temporarily until the next major update of the launcher, at which point it will be released to the public.
+
+# In this Rust rewrite, most functions have stayed the same. No need to worry about anything, also backwards-compatible with the old Python version.
+# If you still want to, you can email support.kipsite@gmail.com for the source code.
+
+# This file is NOT the current source code of the LingLauncher.exe.
+# The source code will remain closed temporarily until the next major update of the launcher, at which point it will be released to the public.
+
+# In this Rust rewrite, most functions have stayed the same. No need to worry about anything, also backwards-compatible with the old Python version.
+# If you still want to, you can email support.kipsite@gmail.com for the source code.
+
+# This file is NOT the current source code of the LingLauncher.exe.
+# The source code will remain closed temporarily until the next major update of the launcher, at which point it will be released to the public.
+
+# In this Rust rewrite, most functions have stayed the same. No need to worry about anything, also backwards-compatible with the old Python version.
+# If you still want to, you can email support.kipsite@gmail.com for the source code.
+
+# This file is NOT the current source code of the LingLauncher.exe.
+# The source code will remain closed temporarily until the next major update of the launcher, at which point it will be released to the public.
+
+# In this Rust rewrite, most functions have stayed the same. No need to worry about anything, also backwards-compatible with the old Python version.
+# If you still want to, you can email support.kipsite@gmail.com for the source code.
+
+# This file is NOT the current source code of the LingLauncher.exe.
+# The source code will remain closed temporarily until the next major update of the launcher, at which point it will be released to the public.
+
+# In this Rust rewrite, most functions have stayed the same. No need to worry about anything, also backwards-compatible with the old Python version.
+# If you still want to, you can email support.kipsite@gmail.com for the source code.
+
+# This file is NOT the current source code of the LingLauncher.exe.
+# The source code will remain closed temporarily until the next major update of the launcher, at which point it will be released to the public.
+
+# In this Rust rewrite, most functions have stayed the same. No need to worry about anything, also backwards-compatible with the old Python version.
+# If you still want to, you can email support.kipsite@gmail.com for the source code.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import sys
 import os
 import shutil
