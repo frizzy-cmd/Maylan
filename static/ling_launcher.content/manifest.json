@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "mods": [
+    {
+      "name": "Rue Studio",
+      "version": "v0.1-RLS",
+      "url": "https://maylan.teaa.workers.dev/static/rue_studio.content/xScripts.rxdata"
+    },
+    {
+      "name": "Calamus Toolkit",
+      "version": "v1.0.0",
+      "url": "https://maylan.teaa.workers.dev/static/ckit/xScripts.rxdata"
+    },
+    {
+      "name": "Magpie Collector",
+      "version": "v0.1-BT",
+      "url": "https://maylan.teaa.workers.dev/static/magpie_collector.content/xScripts.rxdata"
+    }
+  ]
+}
