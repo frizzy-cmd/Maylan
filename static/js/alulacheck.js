@@ -76,10 +76,26 @@ async function startVerify() {
     document.getElementById('dtDiff').textContent = difficulty;
     document.getElementById('dtSalt').textContent = salt.substring(0, 12) + '...';
 
-    startTime = Date.now();
+    if (typeof Worker === "undefined" || !window.crypto || !crypto.subtle) {
+        if (typeof tryLegacyFallback === "function") {
+            tryLegacyFallback();
+        } else {
+            showFail();
+        }
+        return;
+    }
 
     var blob = new Blob([workerCode], { type: 'application/javascript' });
     var worker = new Worker(URL.createObjectURL(blob));
+
+    worker.onerror = function () {
+        try { worker.terminate(); } catch (e) {}
+        if (typeof tryLegacyFallback === "function") {
+            tryLegacyFallback();
+        } else {
+            showFail();
+        }
+    };
 
     worker.onmessage = async function (e) {
         if (!e.data.done) {
@@ -116,6 +132,7 @@ async function startVerify() {
         }
     };
 
+    startTime = Date.now();
     worker.postMessage({ salt: salt, difficulty: difficulty });
 }
 
