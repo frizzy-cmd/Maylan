@@ -380,6 +380,26 @@ export default {
 				headers: Object.assign({}, corsHeaders, { 'Set-Cookie': cookieVal })
 			});
 		}
+
+		//OT1C start
+		if (path === '/api/alulaverify/legacy-pass' && method === 'POST') {
+			var sec = env.ALULA_SECRET || env.ADMIN_SECRET;
+			if (!sec) {
+				return new Response(JSON.stringify({ error: 'Not configured' }), { status: 500, headers: corsHeaders });
+			}
+
+			// for fallbacks it will get 6h cookie instead of 24h. dont wanna trust these fellas too much. heh...
+			var exp = Date.now() + (6 * 60 * 60 * 1000);
+			var sig = await hmacSign(exp.toString(), sec);
+			var secFlag = url.protocol === 'https:' ? '; Secure' : '';
+			var ck = 'alula_pass=' + exp + '.' + sig + '; Path=/; Max-Age=21600; HttpOnly; SameSite=Lax' + secFlag;
+
+			return new Response(JSON.stringify({ ok: true }), {
+				headers: Object.assign({}, corsHeaders, { 'Set-Cookie': ck })
+			});
+		}
+		//OT1C end
+
 		//ALULAVERIFY END
 
 		// BLOG writer api (blog-admin.html)

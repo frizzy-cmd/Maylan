@@ -124,5 +124,36 @@ function showFail() {
     document.getElementById('statusText').textContent = 'Failed to verify, Refresh this page, or consider emailing support: support.kipsite@gmail.com';
 }
 
+// OT1C start
+// fb incase if user is old browser that doest like the stuff above
+function tryLegacyFallback() {
+	var fbBtn = document.getElementById("legacyFallbackBtn");
+	if (fbBtn) fbBtn.disabled = true;
+
+	try {
+		var xhr = new XMLHttpRequest();
+		xhr.open("POST", "/api/alulaverify/legacy-pass", true);
+		xhr.setRequestHeader("Content-Type", "application/json");
+		xhr.onreadystatechange = function () {
+			if (xhr.readyState !== 4) return;
+			if (xhr.status >= 200 && xhr.status < 300) {
+				var dst = "index.html";
+				try {
+                    //fb if URLSearchparams is not there on old browser
+					var m = window.location.search.match(/[?&]dest=([^&]+)/);
+					if (m && m[1]) dst = decodeURIComponent(m[1]);
+				} catch (e) {}
+				window.location.href = dst;
+			} else if (fbBtn) {
+				fbBtn.disabled = false;
+			}
+		};
+		xhr.send(JSON.stringify({ ua: navigator.userAgent || "" }));
+	} catch (e) {
+		if (fbBtn) fbBtn.disabled = false;
+	}
+}
+// OT1C end
+
 setInterval(animateDots, 500);
 startVerify();

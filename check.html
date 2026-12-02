@@ -110,7 +110,12 @@
 
 			<img id="loadingGif" src="static/sitedown/loading.gif" alt="">
 
-			<div id="failBox">Something went wrong. <a href="#" onclick="location.reload(); return false;">Try again?</a></div>
+			<div id="failBox">
+				Something went wrong. <a href="#" onclick="location.reload(); return false;">Try again?</a>
+				<div style="margin-top: 10px;">
+					<button type="button" id="legacyFallbackBtn" class="btn" onclick="tryLegacyFallback()">Legacy fallback</button>
+				</div>
+			</div>
 
 			<details>
 				<summary>Details</summary>
@@ -128,7 +133,7 @@
 		<div id="sub-footer">
 			This website is protected by AlulaVerify | Made with ❤️
 			<br>
-			This website is running [alulaverify] v1.0.0-RC
+			This website is running [alulaverify] v1.1.0-RC
 			<!-- so heres the deal. i can automatically increment build as a github workflow but thats too much work andi have to ask maylan for cf api keys and all that. im not doing shit. embrace manual work i guess -->
 			 <!-- no fuck you just add it in index.html under the github shit -->
 		</div>
