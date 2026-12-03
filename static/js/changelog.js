@@ -2,13 +2,13 @@
 
 var WHAT_CHANGED = [
 	{
-		version: "v1.0.0-RC",
-		date: "November 28, 2026",
-		category: "Project",
-		title: "Ling Launcher Rewrite",
+		version: "v2.2.1 [v1.1.1-RC for AlulaVerify]",
+		date: "December 3, 2026",
+		category: "Website",
+		title: "AlulaVerify Update",
 		changes: [
-			"Maylan, OT1C: We've rewritten Ling Launcher from scratch! Instead of Python, it's Rust now. Yup. It's now a lot more stable, and has better performance.",
-			"This is a Release Candidate build! Bugs are to be expected, and if you find any, please report them to support.kipsite@gmail.com."
+			"Maylan, OT1C: Updated AlulaVerify to redirect to index.html if a forbidden ?dest= parameter is used.",
+			"You no longer get redirected to google.com if you get a link with ?dest=https://google.com."
 		]
 	},
 	{
