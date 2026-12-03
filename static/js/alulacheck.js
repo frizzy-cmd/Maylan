@@ -12,9 +12,17 @@ var startTime = null;
 var hashCount = 0;
 var dotsState = 0;
 
+// made these more safer
+function sanitizeDest(raw) {
+    if (!raw || raw.charAt(0) !== '/' || raw.charAt(1) === '/' || raw.charAt(1) === '\\') {
+        return 'index.html';
+    }
+    return raw;
+}
+
 function getDest() {
     var params = new URLSearchParams(window.location.search);
-    return params.get('dest') || 'index.html';
+    return sanitizeDest(params.get('dest'));
 }
 
 function animateDots() {
@@ -149,22 +157,21 @@ function tryLegacyFallback() {
 
 	try {
 		var xhr = new XMLHttpRequest();
-		xhr.open("POST", "/api/alulaverify/legacy-pass", true);
-		xhr.setRequestHeader("Content-Type", "application/json");
-		xhr.onreadystatechange = function () {
-			if (xhr.readyState !== 4) return;
-			if (xhr.status >= 200 && xhr.status < 300) {
-				var dst = "index.html";
-				try {
-                    //fb if URLSearchparams is not there on old browser
-					var m = window.location.search.match(/[?&]dest=([^&]+)/);
-					if (m && m[1]) dst = decodeURIComponent(m[1]);
-				} catch (e) {}
-				window.location.href = dst;
-			} else if (fbBtn) {
-				fbBtn.disabled = false;
-			}
-		};
+        xhr.open("POST", "/api/alulaverify/legacy-pass", true);
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4) return;
+            if (xhr.status >= 200 && xhr.status < 300) {
+                var dst = "index.html";
+                try {
+                    var m = window.location.search.match(/[?&]dest=([^&]+)/);
+                    if (m && m[1]) dst = sanitizeDest(decodeURIComponent(m[1]));
+                } catch (e) { }
+                window.location.href = dst;
+            } else if (fbBtn) {
+                fbBtn.disabled = false;
+            }
+        };
 		xhr.send(JSON.stringify({ ua: navigator.userAgent || "" }));
 	} catch (e) {
 		if (fbBtn) fbBtn.disabled = false;
