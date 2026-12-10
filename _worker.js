@@ -18,7 +18,7 @@ let blogReady = false;
 // 'off' = Disabled completely
 // 'sus' = Only challenge when requests seem suspicious
 // 'all' = Challenge everyone
-const ALULA_GATE_MODE = 'off';
+const ALULA_GATE_MODE = 'sus';
 
 export default {
 	async fetch(request, env, ctx) {
