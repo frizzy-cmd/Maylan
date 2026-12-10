@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="title" content="Maylan's Homepage">
+	<meta name="description" content="A OneShot textbox with typing animation, pixel perfect!">
+	<meta name="language" content="EN">
+	<meta name="owner" content="maylan">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#9664ff">
+
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Homepage">
+	<meta property="og:title" content="Textbox Typing - Maylan's Homepage">
+	<meta property="og:description" content="A OneShot textbox with typing animation, pixel perfect!">
+	<meta property="og:url" content="https://maylan.teaa.workers.dev/textbox-typing.html">
+	<meta property="og:image" content="https://maylan.teaa.workers.dev/static/img/iconlight.png">
+	<meta property="og:locale" content="en_US">
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:url" content="https://maylan.teaa.workers.dev/textbox-typing.html">
+	<meta name="twitter:title" content="Textbox Typing - Maylan's Homepage">
+	<meta name="twitter:description" content="A OneShot textbox with typing animation, pixel perfect!">
+	<meta name="twitter:image" content="https://maylan.teaa.workers.dev/static/img/iconlight.png">
+
+	<link rel="icon" type="image/png" href="https://maylan.teaa.workers.dev/static/img/iconlight.png">
+	<link rel="stylesheet" href="static/styles.css">
+	<title>Textbox Typing - Maylan's Homepage</title>
+
+	<script src="static/js/theme-switcher.js"></script>
+	<!-- Essentials. -->
+	<script src="static/js/oneshot-font20.js" defer></script>
+	<script src="static/js/textbox-core.js" defer></script>
+	<script src="static/js/textbox-typing.js" defer></script>
+	<script src="static/js/textbox-export.js" defer></script>
+	<script src="static/js/textbox-export-apng.js" defer></script>
+	<script src="static/js/textbox-export-webm.js" defer></script>
+	<script src="static/js/textbox-export-gif.js" defer></script>
+	<!--  -->
+	<script src="static/js/site-announcement.js" defer></script>
+
+	<style>
+		#tt-wrap {
+			text-align: center;
+			margin: 12px 0 18px 0;
+		}
+
+		#tt-canvas {
+			max-width: 100%;
+			height: auto;
+			border: 2px solid var(--box-border);
+			image-rendering: pixelated;
+			cursor: pointer;
+		}
+
+		.tb-btn-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			justify-content: center;
+			margin-top: 12px;
+		}
+
+		.tb-btn-row .btn {
+			margin: 4px 0;
+			width: auto !important;
+			min-width: 150px;
+			font-size: 12pt;
+			padding: 6px 12px;
+		}
+
+		.tb-row {
+			margin-bottom: 14px;
+		}
+
+		.tb-row label {
+			display: block;
+			margin-bottom: 5px;
+			font-size: 13pt;
+		}
+
+		.tb-row select,
+		.tb-row textarea,
+		.tb-row input[type="number"],
+		.tt-card select,
+		.tt-card textarea,
+		.tt-card input[type="number"],
+		#tt-json {
+			box-sizing: border-box;
+			background: var(--input-bg);
+			color: #ffffff;
+			border: 1px solid var(--input-border);
+			font-family: Terminus, monospace;
+			font-size: 13pt;
+			padding: 6px;
+		}
+
+		.tb-row select,
+		.tb-row textarea,
+		.tb-row input[type="number"],
+		#tt-json {
+			width: 100%;
+		}
+
+		.tb-cols {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 18px;
+			margin: 14px 0;
+		}
+
+		.tb-cols .tb-row {
+			flex: 1;
+			min-width: 160px;
+			margin-bottom: 0;
+		}
+
+		.tb-hint {
+			font-size: 10pt;
+			color: #c8b8c8;
+		}
+
+		#tt-debug {
+			font-size: 10.5pt;
+			color: #c8b8c8;
+			text-align: center;
+			min-height: 1.4em;
+		}
+
+		.tb-credit {
+			font-size: 10.5pt;
+			color: #c8b8c8;
+			line-height: 1.5;
+		}
+
+		/* cards */
+		.tt-card {
+			border: 2px solid var(--box-border);
+			background: rgba(0, 0, 0, .18);
+			padding: 12px;
+			margin-bottom: 12px;
+		}
+
+		.tt-card.sel {
+			border-color: var(--header-subtitle);
+		}
+
+		.tt-card-head {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			align-items: center;
+			gap: 8px;
+			margin-bottom: 10px;
+			font-size: 13pt;
+		}
+
+		.tt-card .btn {
+			width: auto !important;
+			min-width: 0;
+			padding: 2px 8px;
+			font-size: 11pt;
+			margin: 2px;
+		}
+
+		.tt-card-body {
+			display: flex;
+			gap: 12px;
+			align-items: flex-start;
+		}
+
+		.tt-thumb {
+			width: 72px;
+			height: 72px;
+			image-rendering: pixelated;
+			border: 2px solid var(--box-border);
+			flex: none;
+		}
+
+		.tt-card-fields {
+			flex: 1;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.tt-pick {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+
+		.tt-pick select {
+			flex: 1;
+			min-width: 130px;
+		}
+
+		.tt-card textarea {
+			width: 100%;
+		}
+
+		.tt-card-row {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 12px;
+			font-size: 11pt;
+		}
+
+		.tt-card-row input[type="number"] {
+			width: 90px;
+			font-size: 11pt;
+			padding: 2px 4px;
+		}
+
+		/* export info box */
+		#tx-info {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 16px;
+			border: 2px solid var(--box-border);
+			background: rgba(0, 0, 0, .18);
+			padding: 12px 14px;
+			margin: 10px 0 14px 0;
+			font-size: 11pt;
+			line-height: 1.5;
+		}
+
+		#tx-info > div {
+			flex: 1;
+			min-width: 220px;
+		}
+
+		#tx-info ul {
+			margin: 6px 0 0 0;
+			padding-left: 18px;
+			color: #e6dce6;
+		}
+
+		#tx-info li {
+			margin-bottom: 4px;
+		}
+
+		#tx-status {
+			text-align: center;
+			margin-top: 8px;
+			min-height: 1.4em;
+		}
+
+		details {
+			margin: 14px 0;
+		}
+
+		summary {
+			cursor: pointer;
+			font-size: 13pt;
+			margin-bottom: 8px;
+		}
+
+		@media (max-width: 520px) {
+			.tt-card-body {
+				flex-direction: column;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div id="header">
+		<a href="index.html" style="text-decoration: none;">
+			<img id="logo" src="static/img/logo.png" alt="OneShot Logo" title="Go to Homepage">
+		</a>
+		<div id="subtitle">Textbox Typing</div>
+	</div>
+
+	<div id="box">
+		<h3>Preview</h3>
+		<div id="tt-wrap">
+			<canvas id="tt-canvas" width="608" height="128"></canvas>
+			<noscript>
+				<div id="noscriptWarn">Sorry! The typing textbox needs JavaScript.</div>
+			</noscript>
+
+			<div id="tt-debug"></div>
+			<div class="tb-hint" id="tt-msg"></div>
+
+			<div class="tb-btn-row">
+				<button type="button" id="tt-play" class="btn">[ Play all ]</button>
+				<button type="button" id="tt-skip" class="btn">[ Skip / Next ]</button>
+				<button type="button" id="tt-copy" class="btn">[ Copy textbox ]</button>
+				<a href="textbox-generator.html" class="btn" style="text-decoration: none;">[ Static generator ]</a>
+			</div>
+			<div class="tb-hint" style="margin-top: 8px;">Click the box, or press Space / Enter, to finish a line and go
+				to the next textbox. <br> Press D to toggle debugging</div>
+		</div>
+
+		<h3>Textboxes</h3>
+		<div id="tt-cards"></div>
+		<div class="tb-btn-row">
+			<button type="button" id="tt-add" class="btn">[ + Add textbox ]</button>
+			<button type="button" id="tt-clear" class="btn">[ Clear all ]</button>
+			<button type="button" id="tt-reset" class="btn">[ Reset to default ]</button>
+		</div>
+		<div class="tb-hint" style="margin-top: 8px;">Pause with @wait500ms, @wait1s, @wait0.5s, and others. <br> Change
+			the face mid-line with tags like @face:niko_smile (or use the + Face change dropdown). <br> Tags are never
+			drawn. Shortest wait is one frame (~17ms). Your dialogues are saved in this browser.</div>
+
+		<h3>Export</h3>
+		<div class="tb-cols">
+			<div class="tb-row">
+				<label for="tx-fmt">Format</label>
+				<select id="tx-fmt"></select>
+			</div>
+			<div class="tb-row">
+				<label for="tx-scale">Scale</label>
+				<select id="tx-scale">
+					<option value="1">1x (608x128)</option>
+					<option value="2">2x (1216x256)</option>
+					<option value="3">3x (1824x384)</option>
+				</select>
+			</div>
+			<div class="tb-row">
+				<label for="tx-hold">End hold (ms)</label>
+				<input type="number" id="tx-hold" min="0" max="60000" value="1500">
+				<span class="tb-hint">How long the last box stays up at the end</span>
+			</div>
+		</div>
+
+		<div id="tx-info"></div>
+
+		<div class="tb-cols">
+			<div class="tb-row" data-opt="loop">
+				<label><input type="checkbox" id="tx-loop" checked> Loop animation</label>
+			</div>
+			<div class="tb-row" data-opt="sound">
+				<label><input type="checkbox" id="tx-sound" checked> Include typing sound</label>
+			</div>
+			<div class="tb-row" data-opt="bg">
+				<label for="tx-bg">Backdrop</label>
+				<select id="tx-bg">
+					<option value="transparent" selected>Transparent (if player supports it)</option>
+					<option value="#000000">Black (#000000)</option>
+					<option value="#180c1e">OneShot Dark (#180c1e)</option>
+					<option value="#00ff00">Chroma Green (#00ff00)</option>
+				</select>
+			</div>
+		</div>
+
+		<div class="tb-btn-row">
+			<button type="button" id="tx-go" class="btn">[ Export animation ]</button>
+		</div>
+		<div class="tb-hint" id="tx-status"></div>
+
+		<h3>Playback</h3>
+		<div class="tb-cols">
+			<div class="tb-row">
+				<label for="tt-adv">Advance</label>
+				<select id="tt-adv">
+					<option value="click" selected>Click / key (like the game)</option>
+					<option value="auto">Auto</option>
+				</select>
+			</div>
+			<div class="tb-row">
+				<label for="tt-autodelay">Auto delay after a line (ms) (for auto advance)</label>
+				<input type="number" id="tt-autodelay" min="0" max="20000" value="1000">
+			</div>
+			<div class="tb-row">
+				<label for="tt-fpc">Frames per char (default)</label>
+				<input type="number" id="tt-fpc" min="1" max="60" placeholder="default">
+				<span class="tb-hint">Blank = default speed. 1 frame = ~16.7ms (60/sec). Each dialogue can override
+					it</span>
+			</div>
+		</div>
+
+		<h3>Arrow</h3>
+		<div class="tb-cols">
+			<div class="tb-row">
+				<label for="tt-bobpx">Arrow bob height (px)</label>
+				<input type="number" id="tt-bobpx" min="0" max="8" value="3">
+			</div>
+			<div class="tb-row">
+				<label for="tt-bobfr">Arrow bob step (frames per px)</label>
+				<input type="number" id="tt-bobfr" min="1" max="120" value="6">
+			</div>
+			<div class="tb-row">
+				<label for="tt-bobbase">Arrow start offset (px down)</label>
+				<input type="number" id="tt-bobbase" min="-8" max="8" value="3">
+			</div>
+			<div class="tb-row">
+				<label for="tt-bobdir">Arrow bob direction</label>
+				<select id="tt-bobdir">
+					<option value="down">Down from start</option>
+					<option value="up" selected>Up from start</option>
+				</select>
+			</div>
+			<div class="tb-row">
+				<label for="tt-arrsize">Arrow size</label>
+				<select id="tt-arrsize">
+					<option value="small" selected>Small</option>
+					<option value="orig">Original</option>
+				</select>
+			</div>
+		</div>
+
+		<h3>Sound</h3>
+		<div class="tb-cols">
+			<div class="tb-row">
+				<label for="tt-vol">Volume</label>
+				<input type="range" id="tt-vol" min="0" max="100" value="70">
+			</div>
+			<div class="tb-row">
+				<label for="tt-every">Sound every N chars</label>
+				<input type="number" id="tt-every" min="1" max="10" value="5">
+			</div>
+			<div class="tb-row">
+				<label><input type="checkbox" id="tt-mute"> Mute</label>
+				<label><input type="checkbox" id="tt-spaces" checked> Sound on spaces</label>
+			</div>
+		</div>
+
+		<details>
+			<summary>Script (JSON)</summary>
+			<textarea id="tt-json" rows="10" spellcheck="false"></textarea>
+			<div class="tb-btn-row">
+				<button type="button" id="tt-json-copy" class="btn">[ Export JSON ]</button>
+				<button type="button" id="tt-json-load" class="btn">[ Import JSON ]</button>
+			</div>
+			<div class="tb-hint" id="tt-json-msg" style="text-align: center;"></div>
+		</details>
+
+		<div class="tb-credit">
+			<p>Released under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank">Apache License,
+					Version 2.0</a>.</p>
+		</div>
+	</div>
+
+	<div id="footer">
+		This website was made by <a href="https://github.com/frizzy-cmd" target="_blank">Maylan</a> |
+		<a href="legal.html">Legal</a> |
+		<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>
+
+		<div class="theme-picker">
+			<span>Theme: </span>
+			<select id="themeSelect" class="theme-dropdown">
+				<option value="theme-barrens">The Barrens (Purple)</option>
+				<option value="theme-refuge">The Refuge (Pink/Red)</option>
+				<option value="theme-glen">The Glen (Emerald Green)</option>
+			</select>
+		</div>
+	</div>
+
+	<div id="sub-footer">
+		OneShot and its assets are property of Future Cat LLC.
+	</div>
+</body>
+
+</html>

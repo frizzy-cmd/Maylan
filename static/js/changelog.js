@@ -2,6 +2,17 @@
 
 var WHAT_CHANGED = [
 	{
+		version: "v2.3.0",
+		date: "December 10, 2026",
+		category: "Website",
+		title: "Textbox Typing & TWM Diagnostics",
+		changes: [
+			"Maylan, OT1C, Longley: Created Textbox Typing! It's like Textbox Generator, but its animated! This took us a while :)'",
+			"Maylan, Longley: Updated TWM Diagnostics to include more fields",
+			"Slight bug fixes",
+		]
+	},
+	{
 		version: "v2.2.3 [v1.1.2-RC for AlulaVerify]",
 		date: "December 10, 2026",
 		category: "Website",

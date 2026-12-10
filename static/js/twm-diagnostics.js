@@ -3,133 +3,292 @@
 document.addEventListener('DOMContentLoaded', function() {
 	var detectedSquares = [];
 	var detectedOS = getOS();
+	var debugMode = false;
 
-	// we check display overview
-	var w = window.innerWidth || document.documentElement.clientWidth;
-	var h = window.innerHeight || document.documentElement.clientHeight;
-	setText('diagRes', screen.width + ' × ' + screen.height + ' px');
-	setText('diagViewport', w + ' × ' + h + ' px');
-	setText('diagAspect', calcAspRT(screen.width, screen.height));
-	setText('diagColorDepth', (screen.colorDepth || 24) + '-bit');
-	setText('diagDpr', (window.devicePixelRatio || 1).toFixed(2) + 'x');
-	setText('diagOrientation', (screen.orientation ? screen.orientation.type : 'landscape'));
+	var uaStr = navigator.userAgent || 'N/A';
+	var platStr = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'N/A';
+	var hasWorker = typeof Worker !== 'undefined';
+	var hasCrypto = !!(window.crypto && window.crypto.subtle);
+	var isSec = !!window.isSecureContext;
 
-	if (screen.width < 1280 || screen.height < 720) {
-		detectedSquares.push('Screen resolution is below 720p (1280×720)');
+	function runAllChecks() {
+		detectedSquares = [];
+
+		// display overview
+		var w = window.innerWidth || document.documentElement.clientWidth;
+		var h = window.innerHeight || document.documentElement.clientHeight;
+		var redMot = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+		setText('diagRes', screen.width + ' × ' + screen.height + ' px');
+		setText('diagViewport', w + ' × ' + h + ' px');
+		setText('diagAspect', calcAspRT(screen.width, screen.height));
+		setText('diagColorDepth', (screen.colorDepth || 24) + '-bit');
+		setText('diagDpr', (window.devicePixelRatio || 1).toFixed(2) + 'x');
+		setText('diagOrientation', (screen.orientation ? screen.orientation.type : 'landscape'));
+		setText('diagReducedMotion', redMot ? 'ON' : 'OFF');
+
+		if (screen.width < 1280 || screen.height < 720) {
+			detectedSquares.push('Screen resolution is below 720p (1280×720)');
+		}
+
+		// hw + font
+		setText('diagOS', detectedOS);
+		setText('diagCores', (navigator.hardwareConcurrency || 'N/A') + ' cores');
+
+		var devMem = navigator.deviceMemory || 4;
+		setText('diagRam', '~' + devMem + ' GB');
+		if (devMem < 4) {
+			detectedSquares.push('Device RAM is below 4 GB');
+		}
+
+		setText('diagTouch', (navigator.maxTouchPoints > 0 ? 'Touchscreen (' + navigator.maxTouchPoints + ')' : 'Mouse'));
+		setText('diagPointer', (matchMedia('(pointer: coarse)').matches ? 'Coarse touch' : 'Fine mouse'));
+
+		var fontOk = checkTerminusLoaded();
+		setText('diagFont', fontOk ? 'Loaded' : 'Missing');
+		if (!fontOk) {
+			detectedSquares.push('Terminus font did not load');
+		}
+
+		// browser, context, worker, crypto, visibility, theme
+		setText('diagUa', uaStr);
+		setText('diagPlatform', platStr);
+		setText('diagSecure', isSec ? 'YES' : 'NO');
+		setText('diagWorker', hasWorker ? 'OK' : 'NO');
+		setText('diagCrypto', hasCrypto ? 'OK' : 'NO');
+		setText('diagVisibility', document.visibilityState || 'visible');
+		setText('diagTheme', getCurTheme());
+
+		if (!hasWorker) {
+			detectedSquares.push('Web Worker API is missing');
+		}
+		if (!hasCrypto) {
+			detectedSquares.push('Web Crypto subtle API is missing');
+		}
+
+		// graphics
+		var webglInfo = getWebGL();
+		setText('diagWebglVer', webglInfo.ver);
+		setText('diagGpuVendor', webglInfo.vendor);
+		setText('diagGpuModel', webglInfo.renderer);
+		setText('diagMaxTexture', webglInfo.maxTexture ? webglInfo.maxTexture + ' px' : 'N/A');
+
+		if (webglInfo.ver === 'Disabled / Unsupported') {
+			detectedSquares.push('WebGL hardware acceleration is unavailable');
+		}
+
+		// network + saveData
+		var conn = navigator.connection || {};
+		setText('diagOnline', navigator.onLine ? 'OK' : 'OFFLINE');
+		setText('diagNetType', conn.effectiveType || '4G');
+		setText('diagDownlink', conn.downlink ? conn.downlink + ' Mbps' : 'N/A');
+		setText('diagSaveData', conn.saveData ? 'ON' : 'OFF');
+
+		if (conn.downlink && conn.downlink < 1.0) {
+			detectedSquares.push('Downlink speed is slow (' + conn.downlink + ' Mbps)');
+		}
+
+		// audio + extras
+		var audioContext = window.AudioContext || window.webkitAudioContext;
+		if (audioContext) {
+			var audioCtx = new audioContext();
+			setText('diagAudioApi', 'OK');
+			setText('diagSampleRate', audioCtx.sampleRate + ' Hz');
+			setText('diagAudioLatency', (audioCtx.baseLatency ? (audioCtx.baseLatency * 1000).toFixed(1) + ' ms' : 'N/A'));
+			try { audioCtx.close(); } catch (e) {}
+		} else {
+			setText('diagAudioApi', 'Disabled');
+			detectedSquares.push('Web Audio API is disabled');
+		}
+
+		var testAudio = document.createElement('audio');
+		setText('diagOgg', testAudio.canPlayType('audio/ogg') ? 'Supported' : 'No');
+		setText('diagWav', testAudio.canPlayType('audio/wav') ? 'Supported' : 'No');
+
+		// extras check: mp3 + opus support, square if either missing
+		var mp3Ok = !!(testAudio.canPlayType && testAudio.canPlayType('audio/mpeg'));
+		var opusOk = !!(testAudio.canPlayType && testAudio.canPlayType('audio/ogg; codecs="opus"'));
+		setText('diagExtras', 'MP3:' + (mp3Ok ? 'OK' : 'No') + ' / Opus:' + (opusOk ? 'OK' : 'No'));
+		if (!mp3Ok || !opusOk) {
+			detectedSquares.push('Missing extra audio codec support (MP3/Opus)');
+		}
+
+		// storage
+		var hasLocal = false;
+		try {
+			localStorage.setItem('twm_test', '1');
+			localStorage.removeItem('twm_test');
+			hasLocal = true;
+		} catch (e) {}
+
+		setText('diagLocalstorage', hasLocal ? 'ON' : 'OFF');
+		setText('diagSessionstorage', window.sessionStorage ? 'ON' : 'OFF');
+		setText('diagIndexeddb', window.indexedDB ? 'ON' : 'OFF');
+		setText('diagCookies', navigator.cookieEnabled ? 'ON' : 'OFF');
+
+		if (!hasLocal || !navigator.cookieEnabled) {
+			detectedSquares.push('LocalStorage/IndexedDB/Cookies/SessionStorage is disabled/unavailable');
+		}
+
+		// time
+		setText('diagTimezone', (Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'));
+		setText('diagUtcOffset', (-new Date().getTimezoneOffset()) + ' mins');
+		setText('diagLang', (navigator.language || 'en'));
+		setText('diagDnt', (navigator.doNotTrack === '1' ? 'ON' : 'OFF'));
+
+		updRep();
+
+		// async battery + ping checks
+		if (navigator.getBattery) {
+			navigator.getBattery().then(function(b) {
+				var level = Math.round(b.level * 100) + '%';
+				setText('diagBattery', level + (b.charging ? ' (Charging)' : ''));
+				if (!b.charging && b.level < 0.2) {
+					detectedSquares.push('Battery is critically low (' + level + ')');
+					if (!debugMode) updRep();
+				}
+			});
+		} else {
+			setText('diagBattery', 'N/A');
+		}
+
+		var startTime = Date.now();
+		fetch('/api/site/status')
+			.then(function(res) {
+				var ping = Date.now() - startTime;
+				setText('diagPing', ping + ' ms');
+				if (ping > 250) {
+					detectedSquares.push('Latency to Cloudflare edge server is ' + ping + ' ms');
+				}
+				if (!debugMode) updRep();
+			})
+			.catch(function() {
+				setText('diagPing', 'Timeout / Failed to fetch');
+			});
 	}
 
-	// we check hw
-	setText('diagOS', detectedOS);
-	setText('diagCores', (navigator.hardwareConcurrency || 'N/A') + ' cores');
-	
-	var devMem = navigator.deviceMemory || 4;
-	setText('diagRam', '~' + devMem + ' GB');
-	if (devMem < 4) {
-		detectedSquares.push('Device RAM is below 4 GB');
-	}
-
-	setText('diagTouch', (navigator.maxTouchPoints > 0 ? 'Touchscreen (' + navigator.maxTouchPoints + ')' : 'Mouse'));
-	setText('diagPointer', (matchMedia('(pointer: coarse)').matches ? 'Coarse touch' : 'Fine mouse'));
-
-	// b3r check
-	if (navigator.getBattery) {
-		navigator.getBattery().then(function(b) {
-			var level = Math.round(b.level * 100) + '%';
-			setText('diagBattery', level + (b.charging ? ' (Charging)' : ''));
-			if (!b.charging && b.level < 0.2) {
-				detectedSquares.push('Battery is critically low (' + level + ')');
-				updRep();
+	function checkTerminusLoaded() {
+		try {
+			if (document.fonts && document.fonts.check) {
+				return document.fonts.check('16px Terminus');
 			}
+		} catch (e) {}
+		return true;
+	}
+
+	document.addEventListener('visibilitychange', function() {
+		setText('diagVisibility', document.visibilityState || 'visible');
+	});
+
+	var themeSel = document.getElementById('themeSelect');
+	if (themeSel) {
+		themeSel.addEventListener('change', function() {
+			setText('diagTheme', getCurTheme());
 		});
-	} else {
-		setText('diagBattery', 'N/A');
 	}
 
-	// we check graphics
-	var webglInfo = getWebGL();
-	setText('diagWebglVer', webglInfo.ver);
-	setText('diagGpuVendor', webglInfo.vendor);
-	setText('diagGpuModel', webglInfo.renderer);
-	setText('diagMaxTexture', webglInfo.maxTexture ? webglInfo.maxTexture + ' px' : 'N/A');
-
-	if (webglInfo.ver === 'Disabled / Unsupported') {
-		detectedSquares.push('WebGL hardware acceleration is unavailable');
-	}
-
-	// we check network
-	setText('diagOnline', navigator.onLine ? 'OK' : 'OFFLINE');
-	var conn = navigator.connection || {};
-	setText('diagNetType', conn.effectiveType || '4G');
-	setText('diagDownlink', conn.downlink ? conn.downlink + ' Mbps' : 'N/A');
-
-	if (conn.downlink && conn.downlink < 1.0) {
-		detectedSquares.push('Downlink speed is slow (' + conn.downlink + ' Mbps)');
-	}
-
-	var startTime = Date.now();
-	fetch('/api/site/status')
-		.then(function(res) {
-			var ping = Date.now() - startTime;
-			setText('diagPing', ping + ' ms');
-			if (ping > 250) {
-				detectedSquares.push('Latency to Cloudflare edge server is ' + ping + ' ms');
-			}
-			updRep();
-		})
-		.catch(function() {
-			setText('diagPing', 'Timeout / Failed to fetch');
-		});
-
-	// we check audio
-	var audioContext = window.AudioContext || window.webkitAudioContext;
-	if (audioContext) {
-		var audioCtx = new audioContext();
-		setText('diagAudioApi', 'OK');
-		setText('diagSampleRate', audioCtx.sampleRate + ' Hz');
-		setText('diagAudioLatency', (audioCtx.baseLatency ? (audioCtx.baseLatency * 1000).toFixed(1) + ' ms' : 'N/A'));
-	} else {
-		setText('diagAudioApi', 'Disabled');
-		detectedSquares.push('Web Audio API is disabled');
-	}
-
-	var testAudio = document.createElement('audio');
-	setText('diagOgg', testAudio.canPlayType('audio/ogg') ? 'Supported' : 'No');
-	setText('diagWav', testAudio.canPlayType('audio/wav') ? 'Supported' : 'No');
-    //TODO: add more audio checks (mp3, flac, opus, etc..........)
-    // this todo was made at 3/9/2026 12:45 am god i will not do this will i?
-
-	// we check storage
-	var hasLocal = false;
-	try {
-		localStorage.setItem('twm_test', '1');
-		localStorage.removeItem('twm_test');
-		hasLocal = true;
-	} catch(e) {}
-
-	setText('diagLocalstorage', hasLocal ? 'ON' : 'OFF');
-	setText('diagSessionstorage', window.sessionStorage ? 'ON' : 'OFF');
-	setText('diagIndexeddb', window.indexedDB ? 'ON' : 'OFF');
-	setText('diagCookies', navigator.cookieEnabled ? 'ON' : 'OFF');
-
-	if (!hasLocal || !navigator.cookieEnabled) {
-		detectedSquares.push('LocalStorage/IndexedDB/Cookies/SessionStorage is disabled/unavailable');
-	}
-
-	// we check time
-	setText('diagTimezone', (Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'));
-	setText('diagUtcOffset', (-new Date().getTimezoneOffset()) + ' mins');
-	setText('diagLang', (navigator.language || 'en'));
-	setText('diagDnt', (navigator.doNotTrack === '1' ? 'ON' : 'OFF'));
-
-	// upotime
 	var pageUptime = 0;
 	setInterval(function() {
 		pageUptime++;
 		setText('diagUptime', pageUptime + 's');
 	}, 1000);
 
-	// give our report what we think
-	updRep();
+	var rerunBtn = document.getElementById('rerunChecksBtn');
+	if (rerunBtn) {
+		rerunBtn.addEventListener('click', function() {
+			debugMode = false;
+			runAllChecks();
+			var stEl = document.getElementById('copyStatus');
+			if (stEl) {
+				stEl.textContent = 'Re-checked!';
+				setTimeout(function() { stEl.textContent = ''; }, 1500);
+			}
+		});
+	}
+
+	// copy report button + feedback
+	var copyBtn = document.getElementById('copyReportBtn');
+	if (copyBtn) {
+		copyBtn.addEventListener('click', function() {
+			var repText = buildReportText();
+			var stEl = document.getElementById('copyStatus');
+			var fbArea = document.getElementById('copyFallbackArea');
+
+			function onCopied() {
+				if (fbArea) fbArea.style.display = 'none';
+				if (stEl) {
+					stEl.textContent = 'Copied!';
+					setTimeout(function() { stEl.textContent = ''; }, 1500);
+				}
+			}
+
+			function onManualFallback() {
+				if (fbArea) {
+					fbArea.value = repText;
+					fbArea.style.display = 'block';
+					fbArea.focus();
+					fbArea.select();
+				}
+				if (stEl) {
+					stEl.textContent = 'Select & copy manually below';
+					setTimeout(function() { stEl.textContent = ''; }, 2500);
+				}
+			}
+
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(repText).then(onCopied).catch(function() {
+					if (!tryExecCopy(repText)) onManualFallback();
+					else onCopied();
+				});
+			} else if (tryExecCopy(repText)) {
+				onCopied();
+			} else {
+				onManualFallback();
+			}
+		});
+	}
+
+	runAllChecks();
+
+	function buildReportText() {
+		var lines = [
+			'TWM Diagnostics Report',
+			'OS: ' + detectedOS + ' (' + platStr + ')',
+			'UA: ' + uaStr,
+			'Theme: ' + getCurTheme() + ' | Visibility: ' + (document.visibilityState || 'visible'),
+			'Worker: ' + (hasWorker ? 'OK' : 'NO') + ' | Crypto: ' + (hasCrypto ? 'OK' : 'NO') + ' | Secure: ' + (isSec ? 'YES' : 'NO'),
+			'Resolution: ' + screen.width + 'x' + screen.height + ' @ ' + (window.devicePixelRatio || 1) + 'x',
+			'Squares: ' + detectedSquares.length + ' (' + (detectedSquares.length * 5.0).toFixed(1) + '%)'
+		];
+		for (var i = 0; i < detectedSquares.length; i++) {
+			lines.push('- ' + detectedSquares[i]);
+		}
+		return lines.join('\n');
+	}
+
+	function tryExecCopy(txt) {
+		try {
+			var ta = document.createElement('textarea');
+			ta.value = txt;
+			ta.style.position = 'fixed';
+			ta.style.left = '-9999px';
+			document.body.appendChild(ta);
+			ta.select();
+			var ok = document.execCommand('copy');
+			document.body.removeChild(ta);
+			return !!ok;
+		} catch (e) {
+			return false;
+		}
+	}
+
+	function getCurTheme() {
+		var cls = document.body.className || '';
+		var m = cls.match(/theme-[a-z0-9-]+/i);
+		if (m && m[0]) return m[0];
+		var sel = document.getElementById('themeSelect');
+		return (sel && sel.value) || 'theme-barrens';
+	}
 
 	function updRep() {
 		var pfpEl = document.getElementById('enCat');
@@ -142,30 +301,27 @@ document.addEventListener('DOMContentLoaded', function() {
 		if (countEl) countEl.textContent = sqCount;
 		if (percentEl) percentEl.textContent = (sqCount * 5.0).toFixed(1) + '%';
 
-        // thoughts of twm
 		if (sqCount === 0) {
 			if (pfpEl) pfpEl.src = 'static/pfp/en_83c.png';
 			if (quoteEl) quoteEl.textContent = 'Yay! No squares!';
 
-			listContainer.innerHTML = '<div class="no-squares-box" id="noSquareDots">No squares detected...</div>';
+			if (listContainer) {
+				listContainer.innerHTML = '<div class="no-squares-box" id="noSquareDots">No squares detected...</div>';
+			}
 			startAnim();
-		} 
-		else if (sqCount >= 1 && sqCount <= 3) {
+		} else if (sqCount >= 1 && sqCount <= 3) {
 			if (pfpEl) pfpEl.src = 'static/pfp/en_eyeclosed.png';
 			if (quoteEl) quoteEl.textContent = detectedOS + ' user, i think you should look into this.';
 			giveThoughts();
-		} 
-		else if (sqCount >= 4 && sqCount <= 5) {
+		} else if (sqCount >= 4 && sqCount <= 5) {
 			if (pfpEl) pfpEl.src = 'static/pfp/en_upset2.png';
 			if (quoteEl) quoteEl.textContent = 'Come on, you can do better than this!';
 			giveThoughts();
-		} 
-		else if (sqCount >= 6 && sqCount <= 9) {
+		} else if (sqCount >= 6 && sqCount <= 9) {
 			if (pfpEl) pfpEl.src = 'static/pfp/en_distressed_talk.png';
 			if (quoteEl) quoteEl.textContent = 'How can you let it be this bad?';
 			giveThoughts();
-		} 
-		else { // 10+
+		} else {
 			if (pfpEl) pfpEl.src = 'static/pfp/en_what2.png';
 			if (quoteEl) quoteEl.textContent = "I'm not even gonna question how you got it THIS bad. but you need to fix this.";
 			giveThoughts();
@@ -203,30 +359,27 @@ document.addEventListener('DOMContentLoaded', function() {
 		if (el) el.textContent = txt;
 	}
 
-    function escapeHtml(str) {
-        if (!str) return '';
-        return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
-    }
+	function escapeHtml(str) {
+		if (!str) return '';
+		return String(str)
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;')
+			.replace(/"/g, '&quot;')
+			.replace(/'/g, '&#039;');
+	}
 
-    function getOS() {
-        var ua = navigator.userAgent;
-        // check phones first
-        if (ua.indexOf('Android') !== -1) return 'Android';
-        if (ua.indexOf('iPhone') !== -1 || ua.indexOf('iPad') !== -1 || ua.indexOf('iPod') !== -1) return 'iOS';
+	function getOS() {
+		var ua = navigator.userAgent;
+		if (ua.indexOf('Android') !== -1) return 'Android';
+		if (ua.indexOf('iPhone') !== -1 || ua.indexOf('iPad') !== -1 || ua.indexOf('iPod') !== -1) return 'iOS';
 
-        //then we'll check pc
-        if (ua.indexOf('Linux') !== -1) return 'Linux';
-        if (ua.indexOf('Windows') !== -1) return 'Windows';
-        if (ua.indexOf('Mac') !== -1) return 'macOS';
+		if (ua.indexOf('Linux') !== -1) return 'Linux';
+		if (ua.indexOf('Windows') !== -1) return 'Windows';
+		if (ua.indexOf('Mac') !== -1) return 'macOS';
 
-        return 'Unknown';
-    }
-
+		return 'Unknown';
+	}
 
 	function calcAspRT(width, height) {
 		function gcd(a, b) { return b ? gcd(b, a % b) : a; }
@@ -246,92 +399,84 @@ document.addEventListener('DOMContentLoaded', function() {
 			var maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);
 
 			return { ver: 'WebGL 1.0', vendor: vendor, renderer: renderer, maxTexture: maxTex };
-		} catch(e) {
+		} catch (e) {
 			return { ver: 'Disabled', vendor: 'N/A', renderer: 'N/A' };
 		}
+	}
 
-
-		detectedSquares = [];
-		for (var i = 0; i < count && i < fakeReasons.length; i++) {
-			detectedSquares.push(fakeReasons[i]);
-		}
-		updRep();
-		console.log('force ' + count + ' sqr');
+	window.twmDebug = function() {
+		tglDbgMdl();
 	};
 
-	// check URL prm ?squares=N
-	// var urlMatch = window.location.search.match(/[?&]squares=(\d+)/);
-	// if (urlMatch && urlMatch[1]) {
-	// 	setTimeout(function() {
-	// 		window.twmTestSquares(parseInt(urlMatch[1]));
-	// 	}, 300);
-	// }
-    //deprecaetd bc of dbg panel and no1s gonna use this
+	window.tglDbgMdl = function() {
+		var modal = document.getElementById('twmDebugModal');
+		if (modal) {
+			modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+		}
+	};
 
-    window.twmDebug = function () {
-        tglDbgMdl();
-    };
+	window.rstDbg = function() {
+		debugMode = false;
+		var checkboxes = document.querySelectorAll('#twmDebugModal input[type="checkbox"]');
+		for (var i = 0; i < checkboxes.length; i++) {
+			checkboxes[i].checked = false;
+		}
+		location.reload();
+	};
 
-    window.tglDbgMdl = function () {
-        var modal = document.getElementById('twmDebugModal');
-        if (modal) {
-            modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
-        }
-    };
+	window.doDbgTgl = function() {
+		debugMode = true;
+		detectedSquares = [];
 
-    window.rstDbg = function () {
-        debugMode = false;
-        var checkboxes = document.querySelectorAll('#twmDebugModal input[type="checkbox"]');
-        for (var i = 0; i < checkboxes.length; i++) {
-            checkboxes[i].checked = false;
-        }
-        location.reload();
-    };
+		var cWebgl = document.getElementById('dbgWebgl');
+		var cPing = document.getElementById('dbgPing');
+		var cSpeed = document.getElementById('dbgSpeed');
+		var cRam = document.getElementById('dbgRam');
+		var cBat = document.getElementById('dbgBattery');
+		var cRes = document.getElementById('dbgRes');
+		var cStor = document.getElementById('dbgStorage');
+		var cAud = document.getElementById('dbgAudio');
 
-    window.doDbgTgl = function () {
-        debugMode = true;
-        detectedSquares = [];
+		if (cWebgl && cWebgl.checked) {
+			setText('diagWebglVer', 'Disabled');
+			detectedSquares.push('WebGL hardware acceleration is unavailable');
+		}
+		if (cPing && cPing.checked) {
+			setText('diagPing', '385 ms');
+			detectedSquares.push('Latency to Cloudflare edge server is 385 ms');
+		}
+		if (cSpeed && cSpeed.checked) {
+			setText('diagDownlink', '0.3 Mbps');
+			detectedSquares.push('Downlink speed is slow (0.3 Mbps)');
+		}
+		if (cRam && cRam.checked) {
+			setText('diagRam', '2 GB');
+			detectedSquares.push('Device RAM is below 4 GB');
+		}
+		if (cBat && cBat.checked) {
+			setText('diagBattery', '12%');
+			detectedSquares.push('Battery is critically low (12%)');
+		}
+		if (cRes && cRes.checked) {
+			setText('diagRes', '640 × 480 px');
+			detectedSquares.push('Screen resolution is below 720p (1280×720)');
+		}
+		if (cStor && cStor.checked) {
+			setText('diagLocalstorage', 'OFF');
+			detectedSquares.push('LocalStorage/IndexedDB/Cookies/SessionStorage is disabled/unavailable');
+		}
+		if (cAud && cAud.checked) {
+			setText('diagAudioApi', 'Disabled');
+			detectedSquares.push('Web Audio API is disabled');
+		}
 
-        if (document.getElementById('dbgWebgl')?.checked) {
-            setText('diagWebglVer', 'Disabled');
-            detectedSquares.push('WebGL hardware acceleration is unavailable');
-        }
-        if (document.getElementById('dbgPing')?.checked) {
-            setText('diagPing', '385 ms');
-            detectedSquares.push('Latency to Cloudflare edge server is 385 ms');
-        }
-        if (document.getElementById('dbgSpeed')?.checked) {
-            setText('diagDownlink', '0.3 Mbps');
-            detectedSquares.push('Downlink speed is slow (0.3 Mbps)');
-        }
-        if (document.getElementById('dbgRam')?.checked) {
-            setText('diagRam', '2 GB');
-            detectedSquares.push('Device RAM is below 4 GB');
-        }
-        if (document.getElementById('dbgBattery')?.checked) {
-            setText('diagBattery', '12%');
-            detectedSquares.push('Battery is critically low (12%)');
-        }
-        if (document.getElementById('dbgRes')?.checked) {
-            setText('diagRes', '640 × 480 px');
-            detectedSquares.push('Screen resolution is below 720p (1280×720)');
-        }
-        if (document.getElementById('dbgStorage')?.checked) {
-            setText('diagLocalstorage', 'OFF');
-            detectedSquares.push('LocalStorage/IndexedDB/Cookies/SessionStorage is disabled/unavailable');
-        }
-        if (document.getElementById('dbgAudio')?.checked) {
-            setText('diagAudioApi', 'Disabled');
-            detectedSquares.push('Web Audio API is disabled');
-        }
+		updRep();
+	};
 
-        updRep();
-    };
-
-    document.addEventListener('keydown', function (e) {
-        if (e.ctrlKey && e.shiftKey && (e.code === 'KeyD' || e.key === 'D')) {
-            e.preventDefault();
-            window.tglDbgMdl();
-        }
-    });
+	document.addEventListener('keydown', function(e) {
+		if (e.ctrlKey && e.shiftKey && (e.code === 'KeyD' || e.key === 'D')) {
+			e.preventDefault();
+			window.tglDbgMdl();
+		}
+	});
 });
