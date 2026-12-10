@@ -13,6 +13,13 @@ let failTblReady = false;
 // blog
 let blogReady = false;
 
+// This is the AlulaVerify master switch.
+
+// 'off' = Disabled completely
+// 'sus' = Only challenge when requests seem suspicious
+// 'all' = Challenge everyone
+const ALULA_GATE_MODE = 'off';
+
 export default {
 	async fetch(request, env, ctx) {
 		// 1. CORS Headers
@@ -39,13 +46,13 @@ export default {
 		const siteStatus = site ? site.status : 'online';
 
 		if (siteStatus === 'offline') {
-			const isExempt = path === '/admin-panel.html' || 
-			                 path === '/admin-panel' || 
-			                 path === '/unavail.html' || 
-			                 path === '/unavail' || 
-			                 path.startsWith('/api/admin/') || 
-			                 path.startsWith('/api/site/') || 
-			                 path.startsWith('/static/');
+			const isExempt = path === '/admin-panel.html' ||
+				path === '/admin-panel' ||
+				path === '/unavail.html' ||
+				path === '/unavail' ||
+				path.startsWith('/api/admin/') ||
+				path.startsWith('/api/site/') ||
+				path.startsWith('/static/');
 			if (!isExempt) {
 				return Response.redirect(`${url.origin}/unavail.html`, 302);
 			}
@@ -53,49 +60,73 @@ export default {
 
 		// ALULAVERIFY GATE - added 6/9/2026.. checks for the 'stamp' cookie
 		// WHAT IS EXEMPT?: check.html itself, static assets, and all /api/ routes (static assets to break redirects from linglauncher which has old links to rxdatas.)
-        const gateFree = path.startsWith('/api/') || path.startsWith('/static/') || path.startsWith('/.well-known/') ||
-        path === '/check.html' || path === '/check' ||
-        path === '/robots.txt' || path === '/sitemap.xml' ||
-        path === '/googlee5b656ace634aa9c.html' || path === '/googlee5b656ace634aa9c';
+		const gateFree = path.startsWith('/api/') || path.startsWith('/static/') || path.startsWith('/.well-known/') ||
+			path === '/check.html' || path === '/check' ||
+			path === '/robots.txt' || path.startsWith('/sitemap') ||
+			path === '/googlee5b656ace634aa9c.html' || path === '/googlee5b656ace634aa9c';
 
-        if (!gateFree) {
-            var uaForGate = (request.headers.get('User-Agent') || '').toLowerCase();
-            var previewBotWords = ['discordbot', 'twitterbot', 'slackbot', 'facebookexternalhit', 'telegrambot', 'whatsapp', 'linkedinbot', 'skypeuripreview', 'embedly', 'googlebot', 'bingbot', 'duckduckbot', 'yandexbot', 'applebot'];
-            
-            var isPreviewBot = false;
-            for (var pb = 0; pb < previewBotWords.length; pb++) {
-                if (uaForGate.indexOf(previewBotWords[pb]) !== -1) { 
-                    isPreviewBot = true; 
-                    break; 
-                }
-            }
+		function isSusRequest(request) {
+			var ua = (request.headers.get('User-Agent') || '').toLowerCase();
+			var acceptLang = request.headers.get('Accept-Language');
+			var secFetchMode = request.headers.get('Sec-Fetch-Mode');
 
-            if (!isPreviewBot) {
-                var cookieHeader = request.headers.get('Cookie') || '';
-                var passMatch = cookieHeader.match(/alula_pass=([^;]+)/);
-                var passed = false;
+			if (!ua) return true;
 
-                if (passMatch) {
-                    try {
-                        var token = decodeURIComponent(passMatch[1]);
-                        var tParts = token.split('.');
-                        var expiryStr = tParts[0];
-                        var sig = tParts[1];
-                        var alulaSecret = env.ALULA_SECRET || env.ADMIN_SECRET;
-                        var expectedSig = await hmacSign(expiryStr, alulaSecret);
+			var susWords = ['scrapy', 'python-requests', 'python-httpx', 'curl', 'wget', 'headless', 'phantom', 'playwright', 'puppeteer'];
+			for (var i = 0; i < susWords.length; i++) {
+				if (ua.indexOf(susWords[i]) !== -1) return true;
+			}
 
-                        if (sig === expectedSig && Date.now() < parseInt(expiryStr, 10)) {
-                            passed = true;
-                        }
-                    } catch (e) { }
-                }
+			// real browsers almost always send accept-language and sec-fetch-mode on navigations
+			if (!acceptLang && !secFetchMode) return true;
 
-                if (!passed) {
-                    var dest = encodeURIComponent(path + url.search);
-                    return Response.redirect(`${url.origin}/check.html?dest=${dest}`, 302);
-                }
-            }
-        }
+			return false;
+		}
+
+		if (ALULA_GATE_MODE !== 'off' && !gateFree) {
+			var uaForGate = (request.headers.get('User-Agent') || '').toLowerCase();
+			var previewBotWords = [
+				'discordbot', 'twitterbot', 'slackbot', 'facebookexternalhit',
+				'telegrambot', 'whatsapp', 'linkedinbot', 'skypeuripreview',
+				'embedly', 'googlebot', 'bingbot', 'duckduckbot', 'yandexbot', 'applebot'
+			];
+
+			var isPreviewBot = false;
+			for (var pb = 0; pb < previewBotWords.length; pb++) {
+				if (uaForGate.indexOf(previewBotWords[pb]) !== -1) {
+					isPreviewBot = true;
+					break;
+				}
+			}
+
+			var needsGate = !isPreviewBot && (ALULA_GATE_MODE === 'all' || isSusRequest(request));
+
+			if (needsGate) {
+				var cookieHeader = request.headers.get('Cookie') || '';
+				var passMatch = cookieHeader.match(/alula_pass=([^;]+)/);
+				var passed = false;
+
+				if (passMatch) {
+					try {
+						var token = decodeURIComponent(passMatch[1]);
+						var tParts = token.split('.');
+						var expiryStr = tParts[0];
+						var sig = tParts[1];
+						var alulaSecret = env.ALULA_SECRET || env.ADMIN_SECRET;
+						var expectedSig = await hmacSign(expiryStr, alulaSecret);
+
+						if (sig === expectedSig && Date.now() < parseInt(expiryStr, 10)) {
+							passed = true;
+						}
+					} catch (e) { }
+				}
+
+				if (!passed) {
+					var dest = encodeURIComponent(path + url.search);
+					return Response.redirect(`${url.origin}/check.html?dest=${dest}`, 302);
+				}
+			}
+		}
 		// ALULA VERIFY END
 
 		// BLOG pages. rendered here so every post gets its own embed tags. unknonw  or draft posts go to 404
@@ -124,15 +155,15 @@ export default {
 					const noteRow = await db.prepare(`SELECT value FROM site_settings WHERE key = 'maintenance_note'`).first();
 					if (statusRow && statusRow.value) statusVal = statusRow.value;
 					if (noteRow && noteRow.value) noteVal = noteRow.value;
-				} catch(e) {
+				} catch (e) {
 					dbError = e.message;
 				}
 			}
 
-			return new Response(JSON.stringify({ 
-				status: statusVal, 
+			return new Response(JSON.stringify({
+				status: statusVal,
 				note: noteVal,
-				dbError: dbError 
+				dbError: dbError
 			}), { headers: corsHeaders });
 		}
 
@@ -362,7 +393,7 @@ export default {
 			var enc2 = new TextEncoder().encode(hashInput);
 			var hashBuf2 = await crypto.subtle.digest('SHA-256', enc2);
 			var hashArr2 = Array.from(new Uint8Array(hashBuf2));
-			var hashHex = hashArr2.map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+			var hashHex = hashArr2.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
 
 			var target = '0'.repeat(vDifficulty);
 			if (hashHex.substring(0, vDifficulty) !== target) {
@@ -410,19 +441,19 @@ export default {
 		// removed some old code here
 
 		try {
-            //fetch all msgs
+			//fetch all msgs
 			if (path === '/api/onemsg/messages' && method === 'GET') {
 				const fingerprint = url.searchParams.get('fp') || '';
-				
+
 				let countRow = { cnt: 0 };
 				try {
 					countRow = await env.DB.prepare(`SELECT COUNT(*) as cnt FROM messages`).first() || { cnt: 0 };
-				} catch(e) {}
+				} catch (e) { }
 
 				let messages = { results: [] };
 				try {
 					messages = await env.DB.prepare(`SELECT id, msg_number, author, portrait, content, lights_count, pancakes_count, created_at FROM messages ORDER BY msg_number DESC LIMIT 100`).all();
-				} catch(e) {}
+				} catch (e) { }
 
 				let userCheck = null;
 				if (fingerprint) {
@@ -430,7 +461,7 @@ export default {
 						userCheck = await env.DB.prepare(
 							`SELECT id FROM messages WHERE device_fingerprint = ? OR ip_hash = ?`
 						).bind(fingerprint, ipHash).first();
-					} catch(e) {}
+					} catch (e) { }
 				}
 
 				return new Response(JSON.stringify({
@@ -442,54 +473,54 @@ export default {
 
 			// submit new msg
 			if (path === '/api/onemsg/messages' && method === 'POST') {
-                const body = await request.json();
-                const { author, content, portrait, fingerprint } = body;
+				const body = await request.json();
+				const { author, content, portrait, fingerprint } = body;
 
-                const cleanAuthor = String(author || 'Anonymous').trim() || 'Anonymous';
-                const cleanContent = String(content || '').trim();
-                let cleanPortrait = String(portrait || 'niko.png').trim();
-                // fb to niko.png
-                if (!/^[A-Za-z0-9_]{1,40}\.png$/.test(cleanPortrait)) cleanPortrait = 'niko.png';
-                // fp comes from client so cap it
-                const cleanFp = String(fingerprint || 'none').slice(0, 64);
+				const cleanAuthor = String(author || 'Anonymous').trim() || 'Anonymous';
+				const cleanContent = String(content || '').trim();
+				let cleanPortrait = String(portrait || 'niko.png').trim();
+				// fb to niko.png
+				if (!/^[A-Za-z0-9_]{1,40}\.png$/.test(cleanPortrait)) cleanPortrait = 'niko.png';
+				// fp comes from client so cap it
+				const cleanFp = String(fingerprint || 'none').slice(0, 64);
 
-                if (cleanContent.length > 280) {
-                    return new Response(JSON.stringify({ error: 'Message is too long (max 280 characters)!' }), { status: 400, headers: corsHeaders });
-                }
+				if (cleanContent.length > 280) {
+					return new Response(JSON.stringify({ error: 'Message is too long (max 280 characters)!' }), { status: 400, headers: corsHeaders });
+				}
 
-                if (cleanAuthor.length > 32) {
-                    return new Response(JSON.stringify({ error: 'Username is too long (max 32 characters)!' }), { status: 400, headers: corsHeaders });
-                }
+				if (cleanAuthor.length > 32) {
+					return new Response(JSON.stringify({ error: 'Username is too long (max 32 characters)!' }), { status: 400, headers: corsHeaders });
+				}
 
-                if (!cleanContent) {
-                    return new Response(JSON.stringify({ error: 'Message cannot be empty!' }), { status: 400, headers: corsHeaders });
-                }
+				if (!cleanContent) {
+					return new Response(JSON.stringify({ error: 'Message cannot be empty!' }), { status: 400, headers: corsHeaders });
+				}
 
-                let existingMsg = null;
-                try {
-                    existingMsg = await env.DB.prepare(
-                        `SELECT id FROM messages WHERE device_fingerprint = ? OR ip_hash = ? OR LOWER(author) = LOWER(?)`
-                    ).bind(cleanFp, ipHash, cleanAuthor).first();
-                } catch(e) {}
+				let existingMsg = null;
+				try {
+					existingMsg = await env.DB.prepare(
+						`SELECT id FROM messages WHERE device_fingerprint = ? OR ip_hash = ? OR LOWER(author) = LOWER(?)`
+					).bind(cleanFp, ipHash, cleanAuthor).first();
+				} catch (e) { }
 
-                if (existingMsg) {
-                    return new Response(JSON.stringify({ error: 'You have already left your OneMessage on the wall!' }), { status: 403, headers: corsHeaders });
-                }
+				if (existingMsg) {
+					return new Response(JSON.stringify({ error: 'You have already left your OneMessage on the wall!' }), { status: 403, headers: corsHeaders });
+				}
 
-                let topRow = null;
-                try {
-                    topRow = await env.DB.prepare(`SELECT MAX(msg_number) as hi FROM messages`).first();
-                } catch(e) {}
+				let topRow = null;
+				try {
+					topRow = await env.DB.prepare(`SELECT MAX(msg_number) as hi FROM messages`).first();
+				} catch (e) { }
 
-                const msgNumber = ((topRow && topRow.hi) || 0) + 1;
-                const id = 'msg_' + Date.now();
+				const msgNumber = ((topRow && topRow.hi) || 0) + 1;
+				const id = 'msg_' + Date.now();
 
-                await env.DB.prepare(
-                    `INSERT INTO messages (id, msg_number, author, portrait, content, ip_hash, device_fingerprint) VALUES (?, ?, ?, ?, ?, ?, ?)`
-                ).bind(id, msgNumber, cleanAuthor, cleanPortrait, cleanContent, ipHash, cleanFp).run();
+				await env.DB.prepare(
+					`INSERT INTO messages (id, msg_number, author, portrait, content, ip_hash, device_fingerprint) VALUES (?, ?, ?, ?, ?, ?, ?)`
+				).bind(id, msgNumber, cleanAuthor, cleanPortrait, cleanContent, ipHash, cleanFp).run();
 
-                return new Response(JSON.stringify({ success: true, id, msgNumber }), { headers: corsHeaders });
-            }
+				return new Response(JSON.stringify({ success: true, id, msgNumber }), { headers: corsHeaders });
+			}
 
 			// reactAPI
 			if (path === '/api/onemsg/react' && method === 'POST') {
@@ -505,18 +536,18 @@ export default {
 				return new Response(JSON.stringify({ success: true }), { headers: corsHeaders });
 			}
 
-            //adm login
-            if (path === '/api/onemsg/admin/login' && method === 'POST') {
-                const body = await request.json();
-                const auth = await checkAdmin(env, ipHash, body.password);
-                if (!auth.ok) return authFail(auth, corsHeaders);
-                return new Response(JSON.stringify({ success: true }), { headers: corsHeaders });
-            }
+			//adm login
+			if (path === '/api/onemsg/admin/login' && method === 'POST') {
+				const body = await request.json();
+				const auth = await checkAdmin(env, ipHash, body.password);
+				if (!auth.ok) return authFail(auth, corsHeaders);
+				return new Response(JSON.stringify({ success: true }), { headers: corsHeaders });
+			}
 
 			// adm delete and purge
 			if (path === '/api/onemsg/admin/delete' && method === 'POST') {
-                const auth = await checkAdmin(env, ipHash, request.headers.get('X-Admin-Key'));
-                if (!auth.ok) return authFail(auth, corsHeaders);
+				const auth = await checkAdmin(env, ipHash, request.headers.get('X-Admin-Key'));
+				if (!auth.ok) return authFail(auth, corsHeaders);
 
 				const body = await request.json();
 				const { msgId, purgeAll } = body;
@@ -547,13 +578,13 @@ async function hmacSign(data, secret) {
 	);
 	var sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(data));
 	var sigArr = Array.from(new Uint8Array(sigBuf));
-	return sigArr.map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+	return sigArr.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
 }
 
 function randomHex(len) {
 	var bytes = new Uint8Array(len);
 	crypto.getRandomValues(bytes);
-	return Array.from(bytes).map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+	return Array.from(bytes).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
 }
 
 // crappy scoring.. higher flags = more suspicious = harder puzzle
@@ -642,7 +673,7 @@ async function lockGate(env, ipHash, good) {
 		return { ok: false, locked: true, wait: Math.ceil((row.locked_until - now) / 1000) };
 	}
 
-	
+
 
 	try {
 		if (good) {
@@ -656,7 +687,7 @@ async function lockGate(env, ipHash, good) {
 			}
 			await db.prepare(`INSERT OR REPLACE INTO login_fails (ip_hash, fails, locked_until, last_try) VALUES (?, ?, ?, ?)`).bind(ipHash, fails, lockedUntil, now).run();
 		}
-	} catch (e) {}
+	} catch (e) { }
 
 	return { ok: good, locked: false, wait: 0 };
 }
@@ -708,7 +739,7 @@ async function checkBlog(env, ipHash, given) {
 			who = { name: 'Maylan', admin: true };
 		} else {
 			let writers = {};
-			try { writers = JSON.parse(env.BLOG_WRITERS || '{}'); } catch (e) {}
+			try { writers = JSON.parse(env.BLOG_WRITERS || '{}'); } catch (e) { }
 			for (const n of Object.keys(writers)) {
 				if (safeEq(key, String(writers[n]).trim())) who = { name: n, admin: false };
 			}
