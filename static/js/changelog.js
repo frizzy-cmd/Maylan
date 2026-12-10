@@ -2,6 +2,18 @@
 
 var WHAT_CHANGED = [
 	{
+		version: "v2.2.3 [v1.1.2-RC for AlulaVerify]",
+		date: "December 10, 2026",
+		category: "Website",
+		title: "AlulaVerify Update",
+		changes: [
+			"Maylan, OT1C: Added options to AlulaVerify gate to switch between 'sus' or 'off' or 'all'",
+			"'sus' only challenges suspicious requests.",
+			"'off' disables AlulaVerify completely.",
+			"'all' challenges everyone."
+		]
+	},
+	{
 		version: "v2.2.1 [v1.1.1-RC for AlulaVerify]",
 		date: "December 3, 2026",
 		category: "Website",
