@@ -198,7 +198,9 @@ var TBCore = (function () {
 		c.fillRect(5, 5, 595, 118);
 
 		border(c, o.borderColor);
-		if (o.face) c.drawImage(o.face, 497, 17, 96, 96);
+		// if (o.face) c.drawImage(o.face, 497, 17, 96, 96);
+		if (o.face && o.face !== 'none') c.drawImage(o.face, 497, 17, 96, 96);
+		// No face support here.
 		text(c, o.lines, o.limit, o.textColor);
 		if (o.arrow) arrow(c, o.borderColor, o.arrowDy || 0, o.arrowSmall);
 	}
@@ -206,9 +208,10 @@ var TBCore = (function () {
 	// @wait500ms / @wait1s / @wait0.5s pauses typing
 	// @face:niko_smile swaps the face
 	// never drawn
+	// @face:none = no face
 	var TAG = /@wait(\d+(?:\.\d+)?)(ms|s)|@face:([A-Za-z0-9_]+)/gi;
 
-	var EXPR_SET = {};
+	var EXPR_SET = { none: true };
 	Object.keys(TB_EXPRESSIONS).forEach(function (c) {
 		TB_EXPRESSIONS[c].forEach(function (x) { EXPR_SET[x] = true; });
 	});
