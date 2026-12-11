@@ -7,7 +7,8 @@ var WHAT_CHANGED = [
 		category: "Website",
 		title: "Textbox Typing Update",
 		changes: [
-			"Maylan: Added a new dialogue to the default dialogue option'",
+			"Maylan: Added a new dialogue to the default dialogue option",
+			"This is the 100th commit of the repository! 12/11/2026",
 		]
 	},
 	{
