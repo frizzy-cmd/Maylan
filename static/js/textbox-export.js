@@ -86,7 +86,8 @@ var TBExport = (function () {
 				var d = rec.frames[i];
 				nctx.clearRect(0, 0, nat.width, nat.height);
 				TBCore.draw(nctx, {
-					face: faces[d.expr] || null, lines: d.lines, limit: d.limit,
+					face: (d.expr && d.expr !== 'none') ? (faces[d.expr] || null) : null,
+					lines: d.lines, limit: d.limit,
 					textColor: sty.textColor, bgColor: sty.bgColor, bgAlpha: sty.bgAlpha, borderColor: sty.borderColor,
 					arrow: d.dy !== null, arrowDy: d.dy || 0, arrowSmall: sty.arrowSmall
 				});
@@ -192,7 +193,10 @@ var TBExport = (function () {
 					throw new Error('CANCELLED');
 				}
 				var seen = {};
-				rec.frames.forEach(function (f) { if (f.expr) seen[f.expr] = 1; });
+				rec.frames.forEach(function (f) {
+					if (f.expr && f.expr !== 'none') seen[f.expr] = 1;
+				});
+				
 				var names = Object.keys(seen);
 				return Promise.all(names.map(loadImg)).then(function (ims) {
 					var m = {};
