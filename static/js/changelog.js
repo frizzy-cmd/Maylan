@@ -2,12 +2,21 @@
 
 var WHAT_CHANGED = [
 	{
+		version: "v2.3.1",
+		date: "December 11, 2026",
+		category: "Website",
+		title: "Textbox Typing Update",
+		changes: [
+			"Maylan: Added a new dialogue to the default dialogue option'",
+		]
+	},
+	{
 		version: "v2.3.0",
 		date: "December 10, 2026",
 		category: "Website",
 		title: "Textbox Typing & TWM Diagnostics",
 		changes: [
-			"Maylan, OT1C, Longley: Created Textbox Typing! It's like Textbox Generator, but its animated! This took us a while :)'",
+			"Maylan, OT1C, Longley: Created Textbox Typing! It's like Textbox Generator, but its animated! This took us a while :)",
 			"Maylan, Longley: Updated TWM Diagnostics to include more fields",
 			"Slight bug fixes",
 		]

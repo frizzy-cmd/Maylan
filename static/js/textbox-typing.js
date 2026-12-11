@@ -55,7 +55,8 @@
 		{ ch: 'Rue', expr: 'rue_talk', text: "Same as the other one.\n\nThis is a normal text. @wait1sPutting this tag, waits\nfor 1s before proceeding to the next text.", fpc: null },
 		{ ch: 'Rue', expr: 'rue_smile', text: "This is a @face:nikoface change. I'm Niko now!\n@wait1sAnd now, @wait500ms@face:cedric_talkI'm Cedric!", fpc: null },
 		{ ch: 'Rue', expr: 'rue_oh', text: "Usually, face changes are for changing\nexpressions, not for changing entire faces.\n\nBut everyone has their own use case.", fpc: null },
-		{ ch: 'Rue', expr: 'rue', text: "I'm normal Rue! @wait700ms@face:rue_darkNow I'm dark Rue!\n@wait700ms@face:rue_sadNow I'm sad Rue! :(", fpc: null }
+		{ ch: 'Rue', expr: 'rue', text: "I'm normal Rue! @wait700ms@face:rue_darkNow I'm dark Rue!\n@wait700ms@face:rue_sadNow I'm sad Rue! :(", fpc: null },
+		{ ch: 'Proto', expr: 'proto1c', text: "[Wrapping your text with these brackets like\nthis will give you the robot version of the \ntext sound effect.]", fpc: null }
 	];
 
 	var boxes = [];
