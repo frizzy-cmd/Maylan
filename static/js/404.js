@@ -2,10 +2,10 @@
 // only suggests if something is close (calamus-menu) per example and gibberish (ajsdfugasdjgfasdD) shows nothing
 
 var REAL_PAGES = [
-	'index', 'about-me', 'about-me-specs', 'alula', 'audio-index',
-	'calamus-toolkit', 'cedric-reader', 'changelog', 'graphics-index',
-	'isthatagubby', 'legal', 'ling-launcher', 'magpie-collector',
-	'onemsg', 'p-settings-generate', 'rue-studio', 'settings', 'twm-diagnostics', 'onepresence', 'textbox-generator'
+	'index', 'info/about-me', 'info/about-me-specs', 'alula', 'tools/audio-index',
+	'tools/calamus-toolkit', 'tools/cedric-reader', 'info/changelog', 'tools/graphics-index',
+	'isthatagubby', 'info/legal', 'tools/ling-launcher', 'tools/magpie-collector',
+	'community/onemsg', 'tools/p-settings-generate', 'tools/rue-studio', 'info/settings', 'tools/twm-diagnostics', 'tools/onepresence', 'tools/textbox-generator', 'tools/textbox-typing'
 ];
 
 // classic levenshtein.. nothing fancy
@@ -45,14 +45,14 @@ function findShit() {
 	var bestDist = 999;
 
 	for (var i = 0; i < REAL_PAGES.length; i++) {
-		var dist = editDist(attempted, REAL_PAGES[i]);
+		var dist = editDist(attempted, REAL_PAGES[i].split('/').pop()); // compare the name only, not the folder
 		if (dist < bestDist) {
 			bestDist = dist;
 			best = REAL_PAGES[i];
 		}
 	}
 
-	var threshold = Math.max(2, Math.floor(best ? best.length / 2.5 : 0));
+	var threshold = Math.max(2, Math.floor(best ? best.split('/').pop().length / 2.5 : 0));
 	if (bestDist <= threshold) return best;
 	return null;
 }
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	if (!box) return;
 
 	if (suggestion) {
-		box.innerHTML = 'Did you mean: <a href="' + suggestion + '.html">' + suggestion + '.html</a>?';
+		box.innerHTML = 'Did you mean: <a href="/' + suggestion + '.html">' + suggestion + '.html</a>?';
 		box.style.display = 'block';
 	} else {
 		box.style.display = 'none';

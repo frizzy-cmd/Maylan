@@ -1,5 +1,37 @@
 // _worker.js - 
 
+// These are pages that moved into folders
+// key is the old name with no slash and no .html
+// value is the new path
+
+// add a line here every time a page moves so old links keep working! ;)
+const MOVED = {
+	'admin-panel': 'admin/admin-panel',
+	'blog-admin': 'admin/blog-admin',
+	'onemsg-admin': 'admin/onemsg-admin',
+	'legal': 'info/legal',
+	'changelog': 'info/changelog',
+	'settings': 'info/settings',
+	'about-me': 'info/about-me',
+	'about-me-specs': 'info/about-me-specs',
+	'onemsg': 'community/onemsg',
+	'p-settings-generate': 'tools/p-settings-generate',
+	'cedric-reader': 'tools/cedric-reader',
+	'calamus-toolkit': 'tools/calamus-toolkit',
+	'rue-studio': 'tools/rue-studio',
+	'onepresence': 'tools/onepresence',
+	'magpie-collector': 'tools/magpie-collector',
+	'ling-launcher': 'tools/ling-launcher',
+	'textbox-generator': 'tools/textbox-generator',
+	'textbox-typing': 'tools/textbox-typing',
+	'audio-index': 'tools/audio-index',
+	'graphics-index': 'tools/graphics-index',
+	'twm-diagnostics': 'tools/twm-diagnostics'
+};
+
+// TODO: add staging here too? buit its not even meant to BE USED.
+// well nevermind. dont add staging there.
+
 let siteCache = null;
 const SITE_TTL = 30 * 1000;
 let settingsReady = false;
@@ -9,9 +41,11 @@ const MAX_FAILS = 6;
 const LOCK_MS = 2 * 60 * 1000;
 const FAIL_WINDOW = 10 * 60 * 1000; // old misses stop counting after this!
 let failTblReady = false;
+//
 
 // blog
 let blogReady = false;
+//
 
 // This is the AlulaVerify master switch.
 
@@ -19,6 +53,7 @@ let blogReady = false;
 // 'sus' = Only challenge when requests seem suspicious
 // 'all' = Challenge everyone
 const ALULA_GATE_MODE = 'sus';
+//
 
 export default {
 	async fetch(request, env, ctx) {
@@ -39,6 +74,16 @@ export default {
 		}
 
 		const db = env.DB || env.forum_db;
+
+		// old url > new folder url (301)
+		// done first so every check below only sees new paths
+		if (method === 'GET' || method === 'HEAD') {
+			const old = path.replace(/^\//, '').replace(/\.html$/, '');
+			if (Object.prototype.hasOwnProperty.call(MOVED, old)) {
+				return Response.redirect(url.origin + '/' + MOVED[old] + url.search, 301);
+			}
+		}
+
 		const clientIP = request.headers.get('cf-connecting-ip') || '127.0.0.1';
 		const ipHash = await hashIP(clientIP, env.IP_SALT);
 
@@ -46,8 +91,8 @@ export default {
 		const siteStatus = site ? site.status : 'online';
 
 		if (siteStatus === 'offline') {
-			const isExempt = path === '/admin-panel.html' ||
-				path === '/admin-panel' ||
+			const isExempt = path === '/admin/admin-panel.html' ||
+				path === '/admin/admin-panel' ||
 				path === '/unavail.html' ||
 				path === '/unavail' ||
 				path.startsWith('/api/admin/') ||

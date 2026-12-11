@@ -2,6 +2,17 @@
 
 var WHAT_CHANGED = [
 	{
+		version: "v2.4.0",
+		date: "December 11, 2026",
+		category: "Website",
+		title: "Organized Webpages",
+		changes: [
+			"Maylan, OT1C, Longley: Organized webpages into folders",
+			"Longley: Separated tools and community in the homepage sidebar",
+			"If you type a webpage (e.g. /calamus-toolkit), it will redirect you to /tools/calamus-toolkit, maintaning compatibility",
+		]
+	},
+	{
 		version: "v2.3.1",
 		date: "December 11, 2026",
 		category: "Website",

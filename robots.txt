@@ -1,13 +1,15 @@
 User-agent: *
 Allow: /
 
+Disallow: /admin/
+Disallow: /staging/
 Disallow: /admin-panel.html
 Disallow: /onemsg-admin.html
 Disallow: /admpw.txt
-Disallow: /deprecated/
 Disallow: /404.html
 Disallow: /unavail.html
 Disallow: /incompatible.html
+Disallow: /info/about-me
 Disallow: /about-me.html
 Disallow: /about-me-specs.html
 

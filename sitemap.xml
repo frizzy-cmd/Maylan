@@ -7,97 +7,97 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/textbox-generator.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/textbox-generator.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/textbox-typing.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/textbox-typing.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/p-settings-generate.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/p-settings-generate.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/calamus-toolkit.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/calamus-toolkit.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/onepresence.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/onepresence.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/cedric-reader.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/cedric-reader.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/onemsg.html</loc>
+    <loc>https://maylan.teaa.workers.dev/community/onemsg.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/audio-index.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/audio-index.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/graphics-index.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/graphics-index.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/twm-diagnostics.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/twm-diagnostics.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/magpie-collector.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/magpie-collector.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/ling-launcher.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/ling-launcher.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/rue-studio.html</loc>
+    <loc>https://maylan.teaa.workers.dev/tools/rue-studio.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/changelog.html</loc>
+    <loc>https://maylan.teaa.workers.dev/info/changelog.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/settings.html</loc>
+    <loc>https://maylan.teaa.workers.dev/info/settings.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://maylan.teaa.workers.dev/legal.html</loc>
+    <loc>https://maylan.teaa.workers.dev/info/legal.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>

@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function() {
 	}
 
 	html += '  </ul>';
-	html += '  <a href="changelog.html">View full changelog..</a>';
+	html += '  <a href="info/changelog.html">View full changelog..</a>';
 	html += '</div>';
 
 	box.innerHTML = html;
