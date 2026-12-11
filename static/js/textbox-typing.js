@@ -77,8 +77,8 @@
 	function fpc() { return st.fpc; }
 
 	function getFace(name) {
-		name = name || st.expr;
-		if (!name) return null;
+		name = name !== undefined ? name : st.expr;
+		if (!name || name === 'none') return null;
 		if (!faces[name]) {
 			var im = new Image();
 			im.onload = function () { st.key = ''; render(); };
@@ -378,17 +378,32 @@
 	// i feel like claude typing that comment
 	function fillCh(sel, cur) {
 		sel.innerHTML = '';
+		var noneOp = document.createElement('option');
+		noneOp.value = 'none';
+		noneOp.textContent = '(No face)';
+		sel.appendChild(noneOp);
+
 		for (var k in TB_EXPRESSIONS) {
 			var op = document.createElement('option');
 			op.value = k;
 			op.textContent = k;
 			sel.appendChild(op);
 		}
-		sel.value = cur;
+		sel.value = cur || 'none';
 	}
 
 	function fillExpr(sel, ch, cur) {
 		sel.innerHTML = '';
+		if (!ch || ch === 'none') {
+			var op0 = document.createElement('option');
+			op0.value = 'none';
+			op0.textContent = '-';
+			sel.appendChild(op0);
+			sel.value = 'none';
+			sel.disabled = true;
+			return;
+		}
+		sel.disabled = false;
 		var arr = TB_EXPRESSIONS[ch] || [];
 		for (var i = 0; i < arr.length; i++) {
 			var op = document.createElement('option');
@@ -405,6 +420,12 @@
 		first.value = '';
 		first.textContent = '+ Face change...';
 		sel.appendChild(first);
+
+		var noFace = document.createElement('option');
+		noFace.value = 'none';
+		noFace.textContent = 'No face (@face:none)';
+		sel.appendChild(noFace);
+
 		for (var c in TB_EXPRESSIONS) {
 			var g = document.createElement('optgroup');
 			g.label = c;
@@ -428,7 +449,14 @@
 	}
 
 	function thumb(card, b) {
-		card.querySelector('.tt-thumb').src = 'static/graphicsindex/Faces/' + b.expr + '.png';
+		var img = card.querySelector('.tt-thumb');
+		if (!b.expr || b.expr === 'none') {
+			img.removeAttribute('src');
+			img.style.visibility = 'hidden';
+		} else {
+			img.style.visibility = '';
+			img.src = 'static/graphicsindex/Faces/' + b.expr + '.png';
+		}
 	}
 
 	function cardEl(b, i) {
@@ -481,12 +509,14 @@
 		var id = 1;
 		return arr.slice(0, 50).map(function (o) {
 			o = o || {};
-			var ch = TB_EXPRESSIONS[o.ch] ? o.ch : 'Niko';
-			var exprs = TB_EXPRESSIONS[ch];
+			var isNone = o.ch === 'none' || o.expr === 'none';
+			var ch = isNone ? 'none' : (TB_EXPRESSIONS[o.ch] ? o.ch : 'Niko');
+			var exprs = TB_EXPRESSIONS[ch] || [];
 			var fp = parseInt(o.fpc, 10);
 			return {
-				id: id++, ch: ch,
-				expr: exprs.indexOf(o.expr) > -1 ? o.expr : exprs[0],
+				id: id++,
+				ch: ch,
+				expr: isNone ? 'none' : (exprs.indexOf(o.expr) > -1 ? o.expr : exprs[0]),
 				text: typeof o.text === 'string' ? o.text : '',
 				fpc: isNaN(fp) ? null : Math.max(1, Math.min(60, fp))
 			};
@@ -562,7 +592,7 @@
 		var b = boxes[i];
 		if (f === 'ch') {
 			b.ch = e.target.value;
-			b.expr = TB_EXPRESSIONS[b.ch][0];
+			b.expr = b.ch === 'none' ? 'none' : TB_EXPRESSIONS[b.ch][0];
 			fillExpr(card.querySelector('[data-f="expr"]'), b.ch, b.expr);
 		} else {
 			b.expr = e.target.value;
