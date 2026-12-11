@@ -2,6 +2,15 @@
 
 var WHAT_CHANGED = [
 	{
+		version: "v2.4.2",
+		date: "December 11, 2026",
+		category: "Website",
+		title: "Homepage Update",
+		changes: [
+			"Maylan: Updated homepage to be a bit reactive i guess"
+		]
+	},
+	{
 		version: "v2.4.1",
 		date: "December 11, 2026",
 		category: "Website",
