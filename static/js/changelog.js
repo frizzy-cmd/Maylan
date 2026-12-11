@@ -2,6 +2,15 @@
 
 var WHAT_CHANGED = [
 	{
+		version: "v2.4.1",
+		date: "December 11, 2026",
+		category: "Website",
+		title: "Textbox Typing Update",
+		changes: [
+			"Longley: Added no face option"
+		]
+	},
+	{
 		version: "v2.4.0",
 		date: "December 11, 2026",
 		category: "Website",
