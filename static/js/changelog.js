@@ -2,6 +2,15 @@
 
 var WHAT_CHANGED = [
 	{
+		version: "v2.4.3",
+		date: "December 12, 2026",
+		category: "Website",
+		title: "Audio Index Fix",
+		changes: [
+			"Maylan: Fixed phone_outgoing.wav not playing in the Audio Index"
+		]
+	},
+	{
 		version: "v2.4.2",
 		date: "December 11, 2026",
 		category: "Website",
