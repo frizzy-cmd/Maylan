@@ -1,7 +1,7 @@
 .wrangler/
-# contrib :)
-node_modules/
 .env
-admpw.txt
-deprecated/
+# deprecated/
+# TODO: maybe put this in .gitignore? or no?
+# I cant believe i'm making a TODO in a .gitignore file.
+# Fuck.
 .dev.vars

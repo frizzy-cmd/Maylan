@@ -335,20 +335,46 @@
 				grid-template-columns: 240px minmax(0, 1fr);
 			}
 
-			.right-sidebar {
-				grid-column: 1 / -1;
+			/* sidebar stays thin, sits under the profile and main spans both rows */
+			.left-sidebar {
+				grid-column: 1;
+				grid-row: 1;
 			}
 
-			.right-sidebar .proj-links {
-				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+			.center-feed {
+				grid-column: 2;
+				grid-row: 1 / span 2;
+			}
+
+			.right-sidebar {
+				grid-column: 1;
+				grid-row: 2;
 			}
 		}
 
 		@media screen and (max-width: 760px) {
 			.gh-layout {
-				grid-template-columns: 1fr;
+				grid-template-columns: minmax(0, 1fr);
 				width: 94%;
+			}
+
+			.left-sidebar,
+			.center-feed,
+			.right-sidebar {
+				grid-column: auto;
+				grid-row: auto;
+				min-width: 0;
+			}
+
+			/* floated pic was pushing past the card on phones */
+			.center-feed img {
+				max-width: 100%;
+				height: auto;
+			}
+
+			.center-feed img[style*="float"] {
+				float: none !important;
+				margin: 8px auto 12px !important;
 			}
 
 			.stack-right {

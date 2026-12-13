@@ -1,5 +1,5 @@
 _worker.js
 .git
-node_modules
 .wrangler
 .dev.vars
+deprecated/
