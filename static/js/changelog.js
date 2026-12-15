@@ -2,18 +2,6 @@
 
 var WHAT_CHANGED = [
 	{
-		version: "v2.4.4",
-		date: "December 13, 2026",
-		category: "Website",
-		title: "Minor Updates & Maintenance",
-		changes: [
-			"Maylan: Update index.html projects menu to like (adapt) to windows that are small",
-			"Maylan: Update index.html for phones to be scrollable only and not have to move the page to read stuff",
-			"Maylan: Delete tobedeleted/ in static/img",
-			"Maylan: Performed some maintenance on the website by removing some unused files"
-		]
-	},
-	{
 		version: "v2.4.3",
 		date: "December 12, 2026",
 		category: "Website",
