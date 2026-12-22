@@ -168,7 +168,7 @@ var WHAT_CHANGED = [
     },
 	{
         version: "v2.0.2",
-        date: "November 23, 2027",
+        date: "November 23, 2026",
         category: "Website",
         title: "Tool & Some Fixes",
         changes: [
@@ -182,7 +182,7 @@ var WHAT_CHANGED = [
     },
 	{
 		version: "v2.0.1",
-		date: "November 17, 2027",
+		date: "November 17, 2026",
 		category: "Website",
 		title: "Legal",
 		changes: [
