@@ -2,6 +2,15 @@
 
 var WHAT_CHANGED = [
 	{
+		version: "v2.4.4",
+		date: "December 22, 2026",
+		category: "Website",
+		title: "Caching",
+		changes: [
+			"Maylan: Made it so that if pfp.teaa.workers.dev updates, user won't have to manually do Ctrl + Shift + R for new icon to appear"
+		]
+	},
+	{
 		version: "v2.4.3",
 		date: "December 12, 2026",
 		category: "Website",

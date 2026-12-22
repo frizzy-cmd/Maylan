@@ -244,3 +244,34 @@ if (document.readyState === 'loading') {
 } else {
 	nrInitTracking();
 }
+
+// +++++
+// =========================================
+// Pfp updater thingy START - Initial commit 22/12/2026
+
+// Description:
+// Fix pfp thing
+// Bro just look at the code im tired of explaining
+// idk if this works it probably will tho
+// =========================================
+// +++++
+
+(function () {
+  function upd() {
+    var ic = document.querySelector('link[rel~="icon"]');
+    if (!ic || ic.href.indexOf("pfp.teaa.workers.dev") === -1) return;
+
+    fetch("https://pfp.teaa.workers.dev/v")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        ic.href = "https://pfp.teaa.workers.dev/?v=" + d.v;
+      })
+      .catch(function () {}); 
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", upd);
+  } else {
+    upd();
+  }
+})();
