@@ -8,7 +8,9 @@
 
 		<link rel="icon" type="image/png" href="static/img/iconlight.png">
 		<link rel="stylesheet" href="static/styles.css">
-		<script src="static/js/theme-switcher.js"></script>
+		<link rel="stylesheet" href="static/legacy.css">
+		<script src="static/js/site-chrome.js" defer></script>
+		<script src="static/js/client.js"></script>
 		<script src="static/js/settings.js" defer></script>
 		<script src="static/js/alert-sound.js"></script>
 		<script src="static/js/site-announcement.js" defer></script>
@@ -16,8 +18,8 @@
 
 		<style>
 			.setting-group {
-				background: rgba(18, 6, 28, 0.88);
-				border: 2px solid var(--box-border);
+				background: var(--bg-content);
+				border: 1px solid var(--box-border);
 				padding: 20px;
 				margin-bottom: 20px;
 				border-radius: 6px;
@@ -34,17 +36,17 @@
 				width: 100%;
 				padding: 8px;
 				background: var(--input-bg);
-				color: #ffffff;
+				color: var(--text-main);
 				border: 1px solid var(--box-border);
-				font-family: Terminus, monospace;
+				font-family: inherit;
 				font-size: 12pt;
 				margin-top: 6px;
 				margin-bottom: 12px;
-				border-radius: 3px;
+				border-radius: 4px;
 			}
 			.preview-container {
 				height: 180px;
-				border: 2px solid var(--box-border);
+				border: 1px solid var(--box-border);
 				border-radius: 4px;
 				background-size: cover;
 				background-position: center;
@@ -62,23 +64,8 @@
 				cursor: pointer;
 				font-size: 12pt;
 			}
-
 			@media (max-width: 750px), (pointer: coarse) {
-				.cursor-setting-group {
-					display: none !important;
-				}
-			}
-
-			#noscriptWarn {
-				text-align: center;
-				color: #ff8888;
-				font-size: 13pt;
-				max-width: 460px;
-				margin: 80px auto;
-				padding: 20px;
-				border: 3px solid #701538;
-				background: rgba(18, 6, 28, 0.9);
-				border-radius: 4px; 
+				.cursor-setting-group { display: none !important; }
 			}
 		</style>
 	</head>
@@ -102,8 +89,9 @@
 						Sorry! To modify (and to save) the settings, you will need to enable JavaScript.
 					</div>
 				</noscript>
+			</div>
 
-				<div id="oneShotThemeContainer">
+				<!-- <div id="oneShotThemeContainer">
 					<h4 style="margin-bottom: 8px;">1. Theme:</h4>
 					<select id="themeSelect" class="wp-select">
 						<option value="theme-barrens">The Barrens (Purple)</option>
@@ -111,11 +99,11 @@
 						<option value="theme-glen">The Glen (Emerald Green)</option>
 					</select>
 				</div>
-			</div>
+			</div> -->
 
 			<!-- 2. Background -->
 			<div class="setting-group" id="wallpaperGroup">
-				<h4>2. Background</h4>
+				<h4>1. Background</h4>
 
 				<label class="option-label">
 					<input type="radio" name="wpType" value="default" id="wpDefault">
@@ -189,7 +177,7 @@
 			</div>
 
 			<div class="setting-group cursor-setting-group">
-				<h4>3. Misc.</h4>
+				<h4>2. Misc.</h4>
 				<label class="option-label">
 					<input type="checkbox" id="twmCursorCheckbox">
 					<span>Enable TWM edition cursor</span>
@@ -197,7 +185,7 @@
 			</div>
 
 			<div class="setting-group">
-				<h4>4. Accessibility</h4>
+				<h4>3. Accessibility</h4>
 
 				<label class="option-label">
 					<input type="checkbox" id="reducedMotionCheckbox">

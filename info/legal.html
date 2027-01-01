@@ -20,15 +20,15 @@
 
 		<link rel="icon" type="image/png" href="static/img/icon.png">
 		<link rel="stylesheet" href="static/styles.css">
-		<script src="static/js/theme-switcher.js"></script>
+		<link rel="stylesheet" href="static/legacy.css">
+		<script src="static/js/site-chrome.js" defer></script>
+		<script src="static/js/client.js"></script>
 		<script src="static/js/site-announcement.js" defer></script>
 		<script src="static/js/alert-sound.js"></script>
 		<title>Legal - Maylan's Homepage</title>
 
 		<style>
-			#message {
-				line-height: 1.5;
-			}
+			#message { line-height: 1.5; }
 			#message h4 {
 				color: #fa9040;
 				margin: 20px 0 8px 0;
@@ -39,7 +39,7 @@
 			#message p {
 				margin: 0 0 12px 0;
 				font-size: 14pt;
-				color: #e0d0e0;
+				color: var(--text-main);
 			}
 		</style>
 	</head>
@@ -94,22 +94,5 @@
 			<a href="index.html">Homepage</a> | 
 			<a href="legal.html">Legal</a> | 
 			<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>
-
-			<div class="theme-picker">
-				<span>Theme: </span>
-				<select id="themeSelect" class="theme-dropdown">
-					<option value="theme-barrens">The Barrens (Purple)</option>
-					<option value="theme-refuge">The Refuge (Pink/Red)</option>
-					<option value="theme-glen">The Glen (Emerald Green)</option>
-				</select>
-			</div>
-		</div>
-
-		<div id="sub-footer">
-			OneShot and its assets are property of Future Cat LLC.
-			<br><br>
-			If you are a rights holder and want any asset or content removed, please email <a href="mailto:support.kipsite@gmail.com">support.kipsite@gmail.com</a> and it will be taken down promptly.
-</div>
-		</div>
 	</body>
 </html>

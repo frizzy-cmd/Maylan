@@ -33,9 +33,11 @@
 
 	<link rel="icon" type="image/png" href="https://maylan.teaa.workers.dev/static/img/icon.png">
 	<link rel="stylesheet" href="static/styles.css">
+		<link rel="stylesheet" href="static/legacy.css">
+		<script src="static/js/site-chrome.js" defer></script>
 	<title>Textbox Generator - Maylan's Homepage</title>
 
-	<script src="static/js/theme-switcher.js"></script>
+	<script src="static/js/client.js"></script>
 	<script src="static/js/alert-sound.js" defer></script>
 	<script src="static/js/oneshot-font20.js" defer></script>
 	<script src="static/js/textbox-generator.js" defer></script>
@@ -44,79 +46,112 @@
 	<style>
 		#tbCanvasWrap {
 			text-align: center;
-			margin: 12px 0 18px 0;
 		}
-
 		#niko-textbox {
 			max-width: 100%;
+			width: 608px;
 			height: auto;
+			aspect-ratio: 608 / 128;
+			display: block;
+			margin: 0 auto 12px auto;
 			border: 2px solid var(--box-border);
+			border-radius: 4px;
+			background: #000000;
 			image-rendering: pixelated;
 		}
-
 		.tb-btn-row {
 			display: flex;
-			flex-wrap: wrap;
 			gap: 10px;
-			justify-content: center;
-			margin-top: 12px;
-		}
-
-		.tb-btn-row .btn {
-			margin: 4px 0;
-			width: auto !important;
-			min-width: 150px;
-			font-size: 12pt;
-			padding: 6px 12px;
-		}
-
-		.tb-row {
-			margin-bottom: 14px;
-		}
-
-		.tb-row label {
-			display: block;
-			margin-bottom: 5px;
-			font-size: 13pt;
-		}
-
-		.tb-row select,
-		.tb-row textarea {
-			width: 100%;
-			box-sizing: border-box;
-			background: var(--input-bg);
-			color: #ffffff;
-			border: 1px solid var(--input-border);
-			font-family: Terminus, monospace;
-			font-size: 13pt;
-			padding: 6px;
-		}
-
-		.tb-cols {
-			display: flex;
 			flex-wrap: wrap;
-			gap: 18px;
-			margin: 14px 0;
+			justify-content: center;
+			align-items: center;
+			margin: 12px 0;
 		}
-
+		.tb-btn-row .btn {
+			margin: 0;
+			width: auto !important;
+			display: inline-block;
+		}
+		.tb-row {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			background: var(--bg-inset);
+			border: 1px solid var(--border-subtle);
+			border-radius: 4px;
+			padding: 10px 12px;
+			margin-bottom: 12px;
+			box-sizing: border-box;
+		}
+		.tb-row label,
+		.tb-col label {
+			font-size: 12pt;
+			color: var(--header-subtitle);
+		}
+		.tb-row select,
+		.tb-row textarea,
+		.tb-row input[type="file"] {
+			width: 100%;
+			padding: 7px 10px;
+			background: var(--input-bg);
+			color: var(--text-main);
+			border: 1px solid var(--input-border);
+			border-radius: 4px;
+			font-family: inherit;
+			font-size: 12pt;
+			box-sizing: border-box;
+		}
+		.tb-row textarea {
+			resize: vertical;
+			font-family: mfont, monospace;
+		}
+		.tb-row input[type="range"] {
+			width: 100%;
+			accent-color: var(--accent-main);
+			cursor: pointer;
+		}
+		.tb-cols {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+			gap: 12px;
+			margin-bottom: 12px;
+		}
 		.tb-col {
 			display: flex;
 			flex-direction: column;
-			gap: 4px;
-			font-size: 12pt;
+			align-items: flex-start;
+			gap: 6px;
+			background: var(--bg-inset);
+			border: 1px solid var(--border-subtle);
+			border-radius: 4px;
+			padding: 10px 12px;
+			box-sizing: border-box;
 		}
-
-		.color-reset-btn {
+		.tb-col input[type="color"] {
+			width: 100%;
+			height: 36px;
+			padding: 2px 4px;
+			background: var(--input-bg);
+			border: 1px solid var(--input-border);
+			border-radius: 4px;
 			cursor: pointer;
-			font-size: 10pt;
-			color: var(--header-subtitle);
-			text-decoration: underline;
+			box-sizing: border-box;
 		}
-
-		.tb-credit {
+		.color-reset-btn {
 			font-size: 10.5pt;
-			color: #c8b8c8;
-			line-height: 1.5;
+			color: var(--header-subtitle);
+			cursor: pointer;
+			text-decoration: underline;
+			user-select: none;
+		}
+		.color-reset-btn:hover {
+			color: var(--text-main);
+		}
+		.tb-credit {
+			margin-top: 18px;
+			font-size: 11.5pt;
+			color: var(--text-muted);
+			text-align: center;
 		}
 	</style>
 </head>
@@ -217,19 +252,6 @@
 		This website was made by <a href="https://github.com/frizzy-cmd" target="_blank">Maylan</a> |
 		<a href="info/legal.html">Legal</a> |
 		<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>
-
-		<div class="theme-picker">
-			<span>Theme: </span>
-			<select id="themeSelect" class="theme-dropdown">
-				<option value="theme-barrens">The Barrens (Purple)</option>
-				<option value="theme-refuge">The Refuge (Pink/Red)</option>
-				<option value="theme-glen">The Glen (Emerald Green)</option>
-			</select>
-		</div>
-	</div>
-
-	<div id="sub-footer">
-		OneShot and its assets are property of Future Cat LLC.
 	</div>
 </body>
 

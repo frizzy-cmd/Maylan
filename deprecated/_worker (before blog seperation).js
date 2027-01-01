@@ -996,19 +996,6 @@ function blogShell(url, o) {
 		<a href="index.html">Homepage</a> |
 		<a href="legal.html">Legal</a> |
 		<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>
-
-		<div class="theme-picker">
-			<span>Theme: </span>
-			<select id="themeSelect" class="theme-dropdown">
-				<option value="theme-barrens">The Barrens (Purple)</option>
-				<option value="theme-refuge">The Refuge (Pink/Red)</option>
-				<option value="theme-glen">The Glen (Emerald Green)</option>
-			</select>
-		</div>
-	</div>
-
-	<div id="sub-footer">
-		OneShot and its assets are property of Future Cat LLC.
 	</div>
 </body>
 </html>`;

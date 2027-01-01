@@ -1,91 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-		<meta charset="UTF-8">
-		<base href="/">
-		<meta name="title" content="404">
-		<meta name="description" content="The page you are looking for does not exist.">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="theme-color" content="#5a207f">
+	<meta charset="UTF-8">
+	<base href="/">
+	<meta name="title" content="404 - Page Not Found">
+	<meta name="description" content="The page you are looking for does not exist.">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#e03131">
 
-		<link rel="icon" type="image/png" href="static/img/icon.png">
-		<link rel="stylesheet" href="static/styles.css">
-		<script src="static/js/theme-switcher.js"></script>
-		<script src="static/js/404.js" defer></script>
-		<title>404 - Page not found</title>
+	<link rel="icon" type="image/png" href="static/img/icon.png">
+	<link rel="stylesheet" href="static/styles.css">
+	<script src="static/js/client.js"></script>
+	<script src="static/js/site-chrome.js" defer></script>
+	<script src="static/js/404.js" defer></script>
+	<title>404 - Not Found - Maylan's Homepage</title>
 
-		<style>
-			#suggestBox {
-				display: none;
-				width: 628px;
-				margin: 8px auto;
-				padding: 12px 32px;
-				border: 3px dashed var(--box-border);
-				background: rgba(48, 24, 48, 0.4);
-				color: #ffffff;
-				text-align: center;
-				font-size: 13pt;
-			}
-			@media screen and (max-width: 750px) {
-				#suggestBox { width: auto; border-left: 0; border-right: 0; }
-			}
-		</style>
-	</head>
-	<body>
-		<div id="header">
-			<a href="index.html" style="text-decoration: none;">
-				<img id="logo" src="static/img/logo.png" alt="OneShot Logo" title="Go to Homepage">
-			</a>
-			<!-- <div id="subtitle">Player, where are we? I don't recognize this place..</div>
-		</div> -->
+	<style>
+		.m-404 {
+			max-width: 780px;
+			width: 94%;
+			margin: 18px auto 14px;
+			background: var(--bg-content);
+			border: 1px solid var(--border-soft);
+			border-radius: 6px;
+			padding: 20px 18px 24px;
+			text-align: center;
+		}
+		.m-404-title {
+			margin: 0;
+			font-size: 26px;
+			font-weight: 700;
+			color: var(--accent-main);
+		}
+		.m-404-sub {
+			margin: 4px 0 18px;
+			font-size: 13px;
+			color: var(--text-muted);
+		}
+		.m-404-reisen { 
+			max-width: 100%;
+			max-height: 320px;
+			width: auto;
+			height: auto;
+			display: block;
+			margin: 0 auto 20px;
+		}
+		/* I aim for the udonge to be in the 404 page at all times */
+		.m-404-card {
+			max-width: 460px;
+			margin: 0 auto;
+			padding: 14px 16px;
+			text-align: left;
+			background: var(--bg-content);
+			border: 1px solid var(--border-soft);
+			border-radius: 4px;
+			font-size: 13px;
+			line-height: 1.55;
+		}
+		.m-404-err {
+			color: var(--accent-main);
+			font-weight: 700;
+			margin-bottom: 4px;
+		}
+		.m-404-path {
+			color: var(--gold-soft);
+			margin-bottom: 8px;
+			word-break: break-all;
+		}
+		.m-404-txt {
+			color: #4ade80;
+			margin: 2px 0;
+		}
+		.m-404-actions {
+			margin-top: 12px;
+			font-size: 13px;
+		}
+		#suggestBox {
+			display: none;
+			max-width: 460px;
+			margin: 12px auto 0;
+			padding: 10px 14px;
+			border: 1px dashed var(--border-soft);
+			border-radius: 4px;
+			background: var(--bg-content);
+			color: var(--text-main);
+			text-align: center;
+			font-size: 13px;
+		}
+		/* Idk why i did m-* scheme. Maylan? */
+	</style>
+</head>
+<body>
+	<div id="header">
+		<a href="index.html" style="text-decoration: none;">
+			<img id="logo" src="static/img/logo.png" alt="OneShot Logo" title="Go to Homepage">
+		</a>
+		<div id="subtitle">That path doesn't exist..</div>
+		<!--  im lazy -->
+	</div>
 
-		<div style="text-align: center; margin: 0; line-height: 0;">
-			<img src="static/sitedown/404box.png" alt="niko :3" style="width: 635x; max-width: 100%; display: block; margin: 0 auto;">
-		</div>
+	<main class="m-404">
+		<h1 class="m-404-title">404 - Page Not Found</h1>
+		<p class="m-404-sub">This page does not exist here</p>
 
-		<div id="message">
-			<h3 style="color: #ff4444;">[You are going out of bounds.]</h3>
-			[You should turn back. Please turn back.]
-			<br><br>
-            [Bad things are going to happen.]
-            <br><br>
-            [Very bad things.]
-			<br><br>
+		<img class="m-404-reisen" src="static/sitedown/404.gif" alt="404">
+
+		<div class="m-404-card">
+			<div class="m-404-err">Error 404: Nothing here but us fishes!</div>
+			<div class="m-404-path">Requested path: <span id="reqPath">/404</span></div>
+			<div class="m-404-txt">&gt;what.</div>
+			<div class="m-404-txt">&gt;what r u doing</div>
+			<div class="m-404-txt">&gt;ge tout</div>
+			<div class="m-404-actions">
+				[ <a href="index.html">Return to Homepage</a> ]
+				[ <a href="javascript:history.back()">Back</a> ]
+			</div>
 		</div>
 
 		<div id="suggestBox"></div>
+	</main>
 
-		<div style="text-align: center; margin: 0; line-height: 0;">
-			<img src="static/sitedown/404_shouldweturnback.png" alt="niko :3" style="width: 635x; max-width: 100%; display: block; margin: 0 auto;">
-		</div>
+	<div id="footer">
+		This website was made by <a href="https://github.com/frizzy-cmd" target="_blank">Maylan</a> |
+		<a href="info/legal.html">Legal</a> |
+		<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>
+	</div>
 
-		<div id="box">
-			<!-- <h3 id="Content">What do you think, Player? <br> Should we head back?</h3> -->
-			<a href="index.html">Go to Homepage</a>
-            <br><br>
-			<a href="legal.html">Legal & License</a>
-		</div>
-
-		<div id="footer">
-			This website was made by <a href="https://github.com/frizzy-cmd" target="_blank">Maylan</a> | 
-            <a href="legal.html">Legal</a> | 
-			<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>
-
-			<div class="theme-picker">
-				<span>Theme: </span>
-				<select id="themeSelect" class="theme-dropdown">
-					<option value="theme-barrens">The Barrens (Purple)</option>
-					<option value="theme-refuge">The Refuge (Pink/Red)</option>
-					<option value="theme-glen">The Glen (Emerald Green)</option>
-				</select>
-		</div>
-
-		<div id="sub-footer">
-			<strong><i>404 Resource Unavailable 
-				<br><br>
-			The server couldn't locate the requested URI. The path may have been permanently moved, modified, or removed.</i></strong>
-			<br>
-			OneShot and its assets are property of Future Cat LLC.
-		</div>
-	</body>
+	<script>
+		(function () {
+			var el = document.getElementById('reqPath');
+			if (el && window.location && window.location.pathname) {
+				el.textContent = window.location.pathname;
+			}
+		})();
+	</script>
+</body>
 </html>

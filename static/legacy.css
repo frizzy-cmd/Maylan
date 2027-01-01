@@ -1,0 +1,195 @@
+/* legacy.css
+ * load AFTER styles.css.. the old pages still use #header / #box / #message / .btn
+ * and the old var names 
+ * this maps them onto the redesign palette so i dont
+ * have to rewrite every page at once
+ */
+@import url("access.css");
+
+@font-face {
+	font-family: "Terminus";
+	/* not terminus */
+	src: url("opensans.ttf") format("truetype");
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	--header-subtitle: var(--gold-main);
+	--header-shadow: transparent;
+	--link-color: var(--accent-soft);
+	--msg-bg: var(--bg-content);
+	--msg-border: var(--border-soft);
+	--msg-shadow: transparent;
+	--box-bg: var(--bg-content);
+	--box-border: var(--border-soft);
+	--box-shadow: transparent;
+	--input-bg: var(--bg-inset);
+	--input-border: var(--border-soft);
+	--input-shadow: transparent;
+	--btn-bg: var(--accent-dark);
+	--btn-border: var(--border-soft);
+	--btn-hi: var(--accent-main);
+}
+
+h1, h2, h3, h4, h5, h6 {
+	margin: 18px 0 10px;
+	color: var(--gold-main);
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+h1 { font-size: 26px; }
+h2 { font-size: 22px; }
+h3 { font-size: 19px; }
+h4, h5, h6 { font-size: 16px; }
+
+a:focus-visible {
+	outline: 2px dashed var(--gold-main);
+	outline-offset: 2px;
+}
+
+/* only shows if site-chrome.js didnt run (no js) */
+#header {
+	margin: 14px auto;
+	text-align: center;
+}
+
+#header img { max-width: 100%; }
+
+#header a {
+	text-decoration: none;
+	display: inline-block;
+}
+
+#header #subtitle {
+	margin-top: 6px;
+	color: var(--gold-main);
+}
+
+#message,
+#box {
+	width: 94%;
+	max-width: 1160px;
+	margin: 14px auto;
+	padding: 18px 20px;
+	background: var(--box-bg);
+	border: 1px solid var(--box-border);
+	border-radius: 6px;
+	color: var(--text-main);
+}
+
+#message { border-left: 3px solid var(--accent-main); }
+
+#box input[type=text],
+#box input[type=number],
+#box input[type=password] {
+	width: 100%;
+	padding: 6px 8px;
+	color: #ffffff;
+	background: var(--input-bg);
+	border: 1px solid var(--input-border);
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 15px;
+}
+
+#box input[type=text]:focus,
+#box input[type=number]:focus,
+#box input[type=password]:focus {
+	outline: none;
+	border-color: var(--accent-main);
+}
+
+.btn,
+#box input[type=button],
+#box input[type=submit] {
+	display: block;
+	margin: 24px auto;
+	width: 220px;
+	max-width: 100%;
+	padding: 8px 12px;
+	background: var(--btn-bg);
+	color: #ffffff;
+	border: 1px solid var(--btn-hi);
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 15px;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.btn:hover,
+#box input[type=button]:hover,
+#box input[type=submit]:hover {
+	background: var(--accent-hover);
+	color: #ffffff;
+	text-decoration: none;
+}
+
+.btn:active,
+#box input[type=button]:active,
+#box input[type=submit]:active {
+	transform: translateY(1px);
+}
+
+.btn:focus-visible,
+#box input[type=button]:focus-visible,
+#box input[type=submit]:focus-visible {
+	outline: 2px dashed var(--gold-main);
+	outline-offset: 3px;
+}
+
+#box table { width: 100%; }
+
+#box tbody td {
+	padding: 4px 0;
+	width: 50%;
+}
+
+/* bye bye picker.. so long.. */
+.theme-picker { display: none; }
+
+code {
+	font-family: Terminus, monospace;
+	font-size: 0.95em;
+	background: var(--bg-inset);
+	color: var(--gold-soft);
+	padding: 2px 6px;
+	border-radius: 4px;
+	border: 1px solid var(--border-subtle);
+}
+
+.nav-trigger.active {
+	background: var(--accent-dark);
+	color: #ffffff;
+}
+
+/* the selected page inside a dropdown */
+.dropdown a.active {
+	background: rgba(224, 49, 49, 0.18);
+	color: var(--gold-soft);
+	border-left: 2px solid var(--accent-main);
+	padding-left: 10px;
+}
+
+#noscriptWarn {
+	text-align: center;
+	color: #ff8888;
+	font-size: 15px;
+	max-width: 460px;
+	margin: 80px auto;
+	padding: 20px;
+	border: 1px solid var(--border-soft);
+	background: var(--bg-content);
+	border-radius: 6px;
+}
+
+@media screen and (max-width: 750px) {
+	#message,
+	#box {
+		padding: 14px 12px;
+	}
+}

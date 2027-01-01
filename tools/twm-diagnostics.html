@@ -10,31 +10,33 @@
 
 		<link rel="icon" type="image/png" href="static/img/icon.png">
 		<link rel="stylesheet" href="static/styles.css">
-		<script src="static/js/theme-switcher.js"></script>
+		<link rel="stylesheet" href="static/legacy.css">
+		<script src="static/js/site-chrome.js" defer></script>
+		<script src="static/js/client.js"></script>
 		<script src="static/js/site-announcement.js" defer></script>
 		<script src="static/js/twm-diagnostics.js" defer></script>
 		<title>TWM Diagnostics - Maylan's Homepage</title>
 		<style>
 			.report-box {
-				background: rgba(18, 6, 28, 0.95);
-				border: 3px solid var(--box-border);
+				background: var(--bg-content);
+				border: 1px solid var(--box-border);
 				padding: 24px;
 				margin-bottom: 28px;
 				border-radius: 6px;
-				box-shadow: 0 0 16px rgba(0, 0, 0, 0.5);
 			}
 			.report-header {
 				display: flex;
 				align-items: center;
 				gap: 16px;
-				border-bottom: 2px solid var(--box-border);
+				border-bottom: 1px solid var(--border-subtle);
 				padding-bottom: 16px;
 				margin-bottom: 16px;
 			}
 			.twm-cat {
 				width: 72px;
 				height: 72px;
-				background: #100020;
+				background: var(--bg-inset);
+				border-radius: 4px;
 				object-fit: contain;
 			}
 			.report-quote {
@@ -52,26 +54,28 @@
 			}
 			.copy-btn {
 				background: var(--input-bg);
-				color: #ffffff;
-				border: 2px solid var(--box-border);
+				color: var(--text-main);
+				border: 1px solid var(--box-border);
 				padding: 6px 14px;
-				font-family: Terminus, monospace;
+				font-family: inherit;
 				font-size: 11pt;
 				border-radius: 4px;
 				cursor: pointer;
 			}
 			.copy-btn:hover {
+				background: var(--accent-dark);
 				border-color: var(--header-subtitle);
 			}
 			.copy-fallback-box {
 				display: none;
 				width: 100%;
 				margin-top: 10px;
-				background: #10041c;
-				color: #ffffff;
-				border: 2px solid var(--box-border);
+				background: var(--bg-inset);
+				color: var(--text-main);
+				border: 1px solid var(--box-border);
+				border-radius: 4px;
 				padding: 8px;
-				font-family: Terminus, monospace;
+				font-family: mfont, monospace;
 				font-size: 10pt;
 				box-sizing: border-box;
 			}
@@ -79,24 +83,25 @@
 				list-style: none;
 				padding: 0;
 				margin: 12px 0;
-				font-family: Terminus, monospace;
+				font-family: mfont, monospace;
 			}
 			.square-item {
-				background: rgba(58, 12, 32, 0.6);
-				border-left: 4px solid #ff4444;
+				background: rgba(127, 29, 29, 0.35);
+				border-left: 3px solid #ef4444;
 				padding: 8px 12px;
 				margin-bottom: 8px;
 				font-size: 11pt;
-				color: #ffffff;
-				border-radius: 2px;
+				color: var(--text-main);
+				border-radius: 4px;
 			}
 			.all-ok {
-				background: rgba(12, 48, 24, 0.6);
-				border-left: 4px solid #40fa90;
+				background: rgba(20, 54, 29, 0.45);
+				border-left: 3px solid #22c55e;
 				padding: 12px;
-				color: #a5d6a7;
+				color: #86efac;
 				font-size: 13pt;
 				font-weight: bold;
+				border-radius: 4px;
 			}
 
 			.diag-grid {
@@ -106,17 +111,17 @@
 				margin-top: 20px;
 			}
 			.diag-card {
-				background: rgba(16, 4, 24, 0.85);
-				border: 2px solid var(--box-border);
+				background: var(--bg-content);
+				border: 1px solid var(--box-border);
 				padding: 16px;
-				border-radius: 4px;
+				border-radius: 6px;
 			}
 			.diag-card h4 {
 				margin-top: 0;
 				margin-bottom: 10px;
 				color: var(--header-subtitle);
 				font-size: 13pt;
-				border-bottom: 1px dashed var(--box-border);
+				border-bottom: 1px dashed var(--border-subtle);
 				padding-bottom: 6px;
 				text-align: left;
 				text-shadow: none;
@@ -128,15 +133,15 @@
 			.diag-table td {
 				padding: 4px 0;
 				font-size: 11pt;
-				border-bottom: 1px solid rgba(90, 32, 127, 0.2);
+				border-bottom: 1px solid var(--border-subtle);
 			}
 			.diag-table td:first-child {
-				color: #aaa;
+				color: var(--text-muted);
 				width: 45%;
 				vertical-align: top;
 			}
 			.diag-table td:last-child {
-				color: #ffffff;
+				color: var(--text-main);
 				font-weight: bold;
 				text-align: right;
 				overflow-wrap: anywhere;
@@ -145,18 +150,6 @@
 				font-size: 9.5pt !important;
 				font-weight: normal !important;
 				word-break: break-all;
-			}
-
-			#noscriptWarn {
-				text-align: center;
-				color: #ff8888;
-				font-size: 13pt;
-				max-width: 460px;
-				margin: 80px auto;
-				padding: 20px;
-				border: 3px solid #701538;
-				background: rgba(18, 6, 28, 0.9);
-				border-radius: 4px;
 			}
 		</style>
 	</head>
@@ -234,7 +227,7 @@
 						<tr><td>Battery</td><td id="diagBattery">--</td></tr>
 						<tr><td>Touch input</td><td id="diagTouch">--</td></tr>
 						<tr><td>Pointer type</td><td id="diagPointer">--</td></tr>
-						<tr><td>Terminus font</td><td id="diagFont">--</td></tr>
+						<!-- <tr><td>Terminus font</td><td id="diagFont">--</td></tr> -->
 					</table>
 				</div>
 
@@ -247,7 +240,7 @@
 						<tr><td>Web Worker</td><td id="diagWorker">--</td></tr>
 						<tr><td>Web Crypto</td><td id="diagCrypto">--</td></tr>
 						<tr><td>Visibility</td><td id="diagVisibility">--</td></tr>
-						<tr><td>Theme</td><td id="diagTheme">--</td></tr>
+						<!-- <tr><td>Theme</td><td id="diagTheme">--</td></tr> -->
 					</table>
 				</div>
 
@@ -311,22 +304,13 @@
 			This website was made by <a href="https://github.com/frizzy-cmd" target="_blank">Maylan</a> | 
 			<a href="info/legal.html">Legal</a> | 
 			<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>
-
-			<div class="theme-picker">
-				<span>Theme: </span>
-				<select id="themeSelect" class="theme-dropdown">
-					<option value="theme-barrens">The Barrens (Purple)</option>
-					<option value="theme-refuge">The Refuge (Pink/Red)</option>
-					<option value="theme-glen">The Glen (Emerald Green)</option>
-				</select>
-			</div>
 		</div>
 
 		<div id="twmDebugModal" style="position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 99999; padding: 20px;">
-			<div style="background: #180624; border: 3px solid var(--box-border); width: 500px; max-width: 95%; padding: 24px; border-radius: 6px; color: white; font-family: Terminus, monospace;">
-				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid var(--box-border); padding-bottom: 8px;">
+			<div style="background: var(--bg-content); border: 1px solid var(--box-border); width: 500px; max-width: 95%; padding: 24px; border-radius: 6px; color: var(--text-main);">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
 					<strong style="color: var(--header-subtitle); font-size: 14pt;">Diagnostics</strong>
-					<button onclick="tglDbgMdl()" style="background: transparent; color: #ff4444; border: 0; font-size: 16pt; cursor: pointer;">X</button>
+					<button onclick="tglDbgMdl()" style="background: transparent; color: #ef4444; border: 0; font-size: 16pt; cursor: pointer;">X</button>
 				</div>
 
 				<p style="font-size: 10pt; color: #aaa; margin-bottom: 12px;">Testing of square feature. used by me but im gonna keep it</p>

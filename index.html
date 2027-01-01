@@ -5,39 +5,37 @@
 	<meta charset="UTF-8">
 	<meta name="title" content="Maylan's Homepage">
 	<meta name="description"
-		content="The main homepage for the indie developer Maylan, aswell hosting game mods! such as Alula Editor, Cedric Reader, and Calamus Toolkit for OneShot! & other cool stuff you should check out.">
+		content="The main homepage for the indie developer Maylan, aswell hosting game mods! such as Alula Editor, Cedric Reader, and Calamus Toolkit for OneShot! &amp; other cool stuff you should check out.">
 	<meta name="keywords"
-		content="oneshot, save maker, save editor, modding, p-settings, save file, rpg maker, alula editor, cedric reader, calamus toolkit, maylan, maylan homepage, homepage, developer, gay">
+		content="oneshot, touhou, save maker, save editor, modding, p-settings, save file, rpg maker, alula editor, cedric reader, calamus toolkit, maylan, maylan homepage, homepage, developer">
 	<meta name="language" content="EN">
 	<meta name="owner" content="maylan">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#859a9d">
+	<meta name="theme-color" content="#1a0709">
 
-	<!-- OpenGraph / Discord Metatags -->
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Homepage">
 	<meta property="og:title" content="Maylan's Homepage">
 	<meta property="og:description"
-		content="The main homepage for the indie developer Maylan, aswell hosting game mods! such as Alula Editor, Cedric Reader, and Calamus Toolkit for OneShot! & other cool stuff you should check out.">
+		content="The main homepage for the indie developer Maylan, aswell hosting game mods! such as Alula Editor, Cedric Reader, and Calamus Toolkit for OneShot! &amp; other cool stuff you should check out.">
 	<meta property="og:url" content="https://maylan.teaa.workers.dev/">
 	<meta property="og:image" content="https://pfp.teaa.workers.dev">
 	<meta property="og:image:secure_url" content="https://pfp.teaa.workers.dev">
 	<meta property="og:image:type" content="image/jpeg">
 	<meta property="og:locale" content="en_US">
 
-	<!-- Twitter & discord Card Layout -->
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:url" content="https://maylan.teaa.workers.dev/">
 	<meta name="twitter:title" content="Maylan's Homepage">
 	<meta name="twitter:description"
-		content="The main homepage for the indie developer Maylan, aswell hosting game mods! such as Alula Editor, Cedric Reader, and Calamus Toolkit for OneShot! & other cool stuff you should check out.">
+		content="The main homepage for the indie developer Maylan, aswell hosting game mods! such as Alula Editor, Cedric Reader, and Calamus Toolkit for OneShot! &amp; other cool stuff you should check out.">
 	<meta name="twitter:image" content="https://pfp.teaa.workers.dev">
 
 	<link rel="icon" type="image/png" href="https://pfp.teaa.workers.dev">
 	<link rel="stylesheet" href="static/styles.css">
+	<link rel="stylesheet" href="static/access.css">
 
-	<!-- SCRIPTS -->
-	<script src="static/js/theme-switcher.js"></script>
+	<script src="static/js/client.js"></script>
 	<script src="static/js/konami.js"></script>
 	<script src="static/js/github-tracker.js" defer></script>
 	<script src="static/js/site-announcement.js" defer></script>
@@ -47,243 +45,133 @@
 	<script src="static/js/latest-changelog.js" defer></script>
 
 	<style>
-		.gh-layout {
-			max-width: 1360px;
-			width: 95%;
-			margin: 24px auto;
-			display: grid;
-			grid-template-columns: 260px minmax(0, 1fr) 280px;
-			gap: 20px;
-			align-items: start;
-		}
-
-		.panel-card {
-			padding: 20px;
-			border: 4px solid var(--box-border);
-			background: var(--box-bg);
-			box-shadow: 0px 0px 6px 2px var(--box-shadow), var(--box-shadow) 0px 0px 32px inset;
-			box-sizing: border-box;
-		}
-
-		.profile-avatar-wrap {
-			position: relative;
-			width: 100%;
-			max-width: 210px;
-			margin: 0 auto 16px auto;
-		}
-
-		.profile-avatar {
-			width: 100%;
-			aspect-ratio: 1 / 1;
-			border-radius: 50%;
-			border: 3px solid var(--box-border);
-			object-fit: cover;
-			display: block;
-			background: #100020;
-		}
-
-		.profile-name {
-			font-size: 20pt;
-			color: #ffffff;
-			margin: 0;
-			line-height: 1.2;
-		}
-
-		.profile-name-other-ig {
-			font-size: 13pt;
-			color: #aaa;
-			margin: 2px 0 12px 0;
-		}
-
-		.profile-btn {
-			display: block;
-			width: 100%;
-			text-align: center;
-			padding: 7px 10px;
-			background: var(--input-bg);
-			border: 2px solid var(--box-border);
-			color: var(--header-subtitle) !important;
-			text-decoration: none;
-			font-size: 11pt;
-			border-radius: 4px;
-			box-sizing: border-box;
+		.readme-bar {
+			font-size: 12px;
+			color: var(--text-muted);
+			border-bottom: 1px solid var(--border-subtle);
+			padding-bottom: 6px;
 			margin-bottom: 14px;
-		}
-
-		.profile-btn:hover {
-			background: var(--box-border);
-		}
-
-		.profile-meta {
-			list-style: none;
-			padding: 0;
-			margin: 0;
-			font-size: 10.5pt;
-			color: #d0c0d0;
-			display: flex;
-			flex-direction: column;
-			gap: 8px;
-			border-top: 1px dashed var(--box-border);
-			padding-top: 12px;
-		}
-
-		.profile-meta li {
-			word-break: break-word;
-		}
-
-		.readme-header-bar {
-			font-size: 10.5pt;
-			color: #aaa;
-			border-bottom: 1px solid var(--box-border);
-			padding-bottom: 8px;
-			margin-bottom: 16px;
 			display: flex;
 			justify-content: space-between;
 		}
 
-		.rat-title {
+		.hero-title {
 			display: flex;
 			align-items: center;
-			gap: 10px;
-			font-size: 22pt;
-			color: #ffffff;
-			margin: 0 0 12px 0;
-			border-bottom: 1px solid var(--box-border);
-			padding-bottom: 8px;
+			gap: 8px;
+			font-size: 22px;
+			margin: 0 0 10px;
 		}
 
 		.badge-row {
 			display: flex;
 			gap: 6px;
 			flex-wrap: wrap;
-			margin: 10px 0 14px 0;
+			margin: 8px 0 14px;
 		}
 
 		.sec-heading {
 			display: flex;
 			align-items: center;
-			gap: 10px;
-			font-size: 16pt;
-			color: var(--header-subtitle);
-			border-bottom: 1px solid var(--box-border);
-			padding-bottom: 6px;
-			margin: 24px 0 12px 0;
-			text-align: left;
-			clear: both;
+			gap: 8px;
+			font-size: 17px;
+			color: var(--gold-main);
+			border-bottom: 1px solid var(--border-subtle);
+			padding-bottom: 5px;
+			margin: 20px 0 10px;
 		}
 
 		.readme-list {
-			padding-left: 20px;
-			line-height: 1.6;
-			font-size: 11.5pt;
-			color: #e6dce6;
+			padding-left: 18px;
+			font-size: 14px;
 		}
 
-		.readme-list li {
-			margin-bottom: 10px;
-		}
+		.readme-list li { margin-bottom: 8px; }
 
-		.stack-right {
-			text-align: right;
-			margin-top: 14px;
-		}
-
-		.stack-right .sec-heading {
-			justify-content: flex-end;
-		}
-
-		.sites-table-wrap {
-			overflow-x: auto;
-		}
+		.sites-table-wrap { overflow-x: auto; }
 
 		.sites-table {
 			width: 100%;
 			border-collapse: collapse;
-			font-size: 10.5pt;
+			font-size: 13px;
 		}
 
 		.sites-table th,
 		.sites-table td {
-			border: 1px solid var(--box-border);
-			padding: 8px 10px;
+			border: 1px solid var(--border-subtle);
+			padding: 7px 9px;
 			text-align: left;
 		}
 
 		.sites-table th {
-			background: var(--input-bg);
-			color: var(--header-subtitle);
+			background: var(--bg-inset);
+			color: var(--gold-main);
 		}
 
 		.status-online {
 			display: inline-block;
-			padding: 2px 6px;
+			padding: 1px 7px;
 			border-radius: 3px;
-			font-size: 9pt;
-			background: #1b5e20;
-			color: #a5d6a7;
-			border: 1px solid #2e7d32;
+			font-size: 11px;
+			background: #14361d;
+			color: #86efac;
+			border: 1px solid #1f5c2e;
 		}
 
 		.status-dev {
 			display: inline-block;
-			padding: 2px 6px;
+			padding: 1px 7px;
 			border-radius: 3px;
-			font-size: 9pt;
-			background: #371a45;
-			color: #d0b0e0;
-			border: 1px solid var(--box-border);
+			font-size: 11px;
+			background: var(--bg-sidebar);
+			color: var(--text-muted);
+			border: 1px solid var(--border-subtle);
 		}
 
-		.proj-link-item {
+		.profile-meta {
+			list-style: none;
+			padding: 0;
+			margin: 0;
 			display: flex;
-			justify-content: space-between;
+			flex-direction: column;
+			gap: 6px;
+		}
+
+		.profile-meta li { word-break: break-word; }
+
+		.side-head {
+			display: flex;
 			align-items: center;
-			padding: 8px 10px;
-			background: var(--input-bg);
-			border: 1px solid var(--box-border);
-			border-left: 2px solid var(--box-border);
-			border-radius: 4px;
-			text-decoration: none;
-			font-size: 11pt;
-			transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
+			gap: 10px;
+			margin-bottom: 12px;
 		}
 
-		.proj-link-item:hover {
-			background: var(--box-border);
-			border-color: var(--header-subtitle);
-			border-left-color: currentColor;
-			transition-duration: 0.02s;
+		.side-pfp {
+			width: 52px;
+			height: 52px;
+			border-radius: 50%;
+			border: 2px solid var(--accent-main);
+			object-fit: cover;
+			background: var(--bg-inset);
 		}
 
-		.proj-link-item:active {
-			transform: translateX(2px) scale(0.995);
-			transition-duration: 0.02s;
+		.side-name {
+			margin: 0;
+			font-size: 17px;
 		}
 
-		.proj-tag {
-			font-size: 9pt;
-			color: var(--header-subtitle);
+		.side-handle {
+			font-size: 12px;
+			color: var(--text-muted);
 		}
 
-		.proj-link-item:hover .proj-tag {
-			color: inherit;
-			transform: translateX(-2px);
-		}
-
-		#latestChangelog {
-			width: 100%;
-			margin: 20px 0 0 0;
-		}
-
-		#latestChangelog:empty {
-			display: none;
-		}
+		#latestChangelog:empty { display: none; }
 
 		.lc-card {
-			padding: 16px 20px;
-			border: 4px solid var(--box-border);
-			background: var(--box-bg);
-			box-shadow: 0px 0px 6px 2px var(--box-shadow), var(--box-shadow) 0px 0px 32px inset;
+			padding: 14px 18px;
+			background: var(--bg-content);
+			border: 1px solid var(--border-soft);
+			border-radius: 6px;
 		}
 
 		.lc-head {
@@ -296,119 +184,31 @@
 		}
 
 		.lc-ver {
-			background: var(--box-border);
-			color: var(--header-subtitle);
-			padding: 4px 10px;
-			font-size: 11pt;
-			font-weight: bold;
+			background: var(--bg-banner-dark);
+			color: var(--gold-soft);
+			padding: 2px 8px;
+			font-size: 12px;
+			font-weight: 700;
 			border-radius: 4px;
-			border: 1px solid var(--header-subtitle);
+			border: 1px solid var(--accent-dark);
 		}
 
-		.lc-title {
-			color: #ffffff;
-			font-size: 13pt;
-			margin-left: 8px;
-		}
-
-		.lc-date {
-			font-size: 10pt;
-			color: #aaa;
-		}
-
-		.lc-list {
-			margin: 8px 0 12px 0;
-			padding-left: 20px;
-			color: #e0d0e0;
-			font-size: 11pt;
-			line-height: 1.5;
-		}
-
-		.profile-bio {
-			font-size: 12pt;
-			color: #e0d0e0;
-			margin-bottom: 14px;
-		}
-
-		@media screen and (max-width: 1120px) {
-			.gh-layout {
-				grid-template-columns: 240px minmax(0, 1fr);
-			}
-
-			/* sidebar stays thin, sits under the profile and main spans both rows */
-			.left-sidebar {
-				grid-column: 1;
-				grid-row: 1;
-			}
-
-			.center-feed {
-				grid-column: 2;
-				grid-row: 1 / span 2;
-			}
-
-			.right-sidebar {
-				grid-column: 1;
-				grid-row: 2;
-			}
-		}
-
-		@media screen and (max-width: 760px) {
-			.gh-layout {
-				grid-template-columns: minmax(0, 1fr);
-				width: 94%;
-			}
-
-			.left-sidebar,
-			.center-feed,
-			.right-sidebar {
-				grid-column: auto;
-				grid-row: auto;
-				min-width: 0;
-			}
-
-			/* floated pic was pushing past the card on phones */
-			.center-feed img {
-				max-width: 100%;
-				height: auto;
-			}
-
-			.center-feed img[style*="float"] {
-				float: none !important;
-				margin: 8px auto 12px !important;
-			}
-
-			.stack-right {
-				text-align: left;
-			}
-
-			.stack-right .sec-heading {
-				justify-content: flex-start;
-			}
-		}
-
-		.no-select {
-			pointer-events: none;
-			user-select: none;
-			-webkit-user-select: none;
-		}
+		.lc-title { font-size: 14px; margin-left: 6px; }
+		.lc-date { font-size: 12px; color: var(--text-muted); }
+		.lc-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
 
 		.banner-noscript {
 			position: fixed;
 			bottom: 0;
 			left: 0;
 			right: 0;
-			background: #b71c1c;
-			color: #ffffff;
-			border-top: 3px solid #ff5252;
-			padding: 10px 20px;
-			font-family: Terminus, monospace;
-			font-size: 13pt;
+			background: #7f1d1d;
+			color: #fff;
+			border-top: 2px solid #ef4444;
+			padding: 9px 14px;
+			font-size: 13px;
 			text-align: center;
 			z-index: 99999;
-			box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.5);
-			display: flex;
-			justify-content: center;
-			align-items: center;
 		}
 	</style>
 	<title>Maylan's Homepage</title>
@@ -417,82 +217,111 @@
 <body>
 	<noscript>
 		<div class="banner-noscript">
-			JavaScript is disabled. You can still browse my projects and mods, though some (or most) stuff will 100% not
-			work. Please enable JavaScript.
+			JavaScript is disabled. You can still browse my projects and mods, though some stuff won't work without it.
 		</div>
 	</noscript>
 
-	<div id="header">
-		<a href="index.html" style="text-decoration: none;">
-			<img id="logo" src="static/img/logo.png" alt="OneShot Logo" title="Go to Homepage">
-		</a>
-	</div>
-
-	<div class="gh-layout">
-		<!-- profile on left side -->
-		<aside class="panel-card left-sidebar">
-			<div class="profile-avatar-wrap">
-				<img src="https://pfp.teaa.workers.dev" alt="Maylan Avatar" class="profile-avatar">
+	<header class="site-header">
+		<div class="banner-wrap">
+			<img src="static/img/banner.gif" alt="Banner" class="banner-img" onerror="this.style.display='none'">
+			<div class="banner-overlay">
+				<a href="index.html" class="banner-brand">
+					<img src="https://pfp.teaa.workers.dev" alt="Maylan" class="banner-avatar">
+					<div>
+						<h1 class="banner-title">Maylan</h1>
+						<p class="banner-sub">maylan.html &middot; I like to make & tinker stuff</p>
+					</div>
+				</a>
 			</div>
-			<h1 class="profile-name">Maylan</h1>
-			<h5 class="profile-name-other-ig">maylan.html · he/him</h5>
-			<!-- im using <h5> too make it centered its a weird hack but ok -->
-			<!-- <div class="profile-bio">that shitty ass bg removal i did is frying me im not making that selectable<br><br> also that is machine learning upscaling not gen ai</div> -->
-			<!-- found use of it -->
-			<!-- fuck its not used anymore -->
+		</div>
+	</header>
 
-			<!-- <a href="about-me.html" class="profile-btn">Visit deprecated about</a> -->
+	<nav class="toolbar" aria-label="Main navigation">
+		<div class="nav-item">
+			<a href="index.html" class="nav-link active">Home</a>
+		</div>
+		
+		<div class="nav-item">
+			<a href="info/changelog.html" class="nav-link">Changelog</a>
+		</div>
 
-			<ul class="profile-meta">
-				<li>❤️ Software Engineering</li>
-				<li>📍 Around South East Asia</li>
-				<li>🕒 <span id="localTimeDisplay">??:??</span> (UTC +08:00)</li>
-				<li>🌐 <a href="https://maylan.teaa.workers.dev/" target="_blank">Website</a></li>
-				<li>✉️ <a href="mailto:support.kipsite@gmail.com">support.kipsite@gmail.com [General support]</a></li>
-				<li>✉️ <a href="mailto:thatsmaylan@proton.me">thatsmaylan@proton.me [Personal]</a></li>
-				<li>🔗 <a href="https://github.com/frizzy-cmd" target="_blank">GitHub</a></li>
-				<li>🔗 <a href="https://codeberg.org/kipkat" target="_blank">Codeberg</a></li>
-				<li>🔗 <a href="https://discordapp.com/users/946316462182789130" target="_blank">Discord</a></li>
-				<li>🔗 <a href="https://www.roblox.com/users/3005052340/profile" target="_blank">Roblox</a></li>
-				<li>🔗 <a href="https://www.tiktok.com/@maylan.html" target="_blank">TikTok</a></li>
-			</ul>
-		</aside>
+		<div class="nav-item">
+			<button type="button" class="nav-trigger">Community <span class="caret">&#9662;</span></button>
+			<div class="dropdown">
+				<a href="blog">Blog <span class="dd-tag">Posts</span></a>
+				<a href="community/onemsg.html">OneMessage <span class="dd-tag">Wall</span></a>
+			</div>
+		</div>
 
-		<!-- center -->
-		<main class="center-feed">
-			<div class="panel-card">
-				<div class="readme-header-bar">
+		<div class="nav-item">
+			<button type="button" class="nav-trigger">Tools <span class="caret">&#9662;</span></button>
+			<div class="dropdown">
+				<a href="tools/textbox-typing.html">Textbox Typing</a>
+				<a href="tools/textbox-generator.html">Textbox Generator</a>
+				<a href="tools/audio-index.html">Audio Index</a>
+				<a href="tools/graphics-index.html">Graphics Index</a>
+				<a href="tools/twm-diagnostics.html">TWM Diagnostics</a>
+			</div>
+		</div>
+
+		<div class="nav-item">
+			<button type="button" class="nav-trigger">Mods / Projects <span class="caret">&#9662;</span></button>
+			<div class="dropdown">
+				<a href="tools/ling-launcher.html">Ling Launcher <span class="dd-tag">[!!]</span></a>
+				<a href="tools/p-settings-generate.html">Alula Editor <span class="dd-tag">Save</span></a>
+				<a href="tools/cedric-reader.html">Cedric Reader</a>
+				<a href="tools/calamus-toolkit.html">Calamus Toolkit</a>
+				<a href="tools/rue-studio.html">Rue Studio</a>
+				<a href="tools/onepresence.html">OnePresence</a>
+				<a href="tools/magpie-collector.html">Magpie Collector</a>
+			</div>
+		</div>
+
+		<div class="nav-item">
+			<a href="info/settings.html" class="nav-link">Settings</a>
+		</div>
+
+		<div class="nav-item">
+			<a href="info/legal.html" class="nav-link">Legal</a>
+		</div>
+	</nav>
+
+	<!-- <div class="header-thing">
+		 OnlyTwentyCharacters
+	</div> -->
+
+	<div class="layout-inner">
+		<main class="page-content">
+			<div class="page-inner">
+				<div class="readme-bar">
 					<span>Homepage</span>
 					<span>index.html</span>
 				</div>
 
-				<h2 class="rat-title">
-					<img src="https://cdn.discordapp.com/emojis/1240055805772955779.webp?size=96" width="38" height="38"
-						alt="niko">
+				<h2 class="hero-title">
+					<img src="https://cdn.discordapp.com/emojis/1240055805772955779.webp?size=96" width="32" height="32" alt="niko">
 					Hey there!
 				</h2>
 
 				<div class="badge-row">
-					<img src="https://img.shields.io/badge/OS-Windows_10_IoT_LTSC-0078D4?style=flat-square&logo=windows&logoColor=white"
-						alt="Windows">
-					<img src="https://img.shields.io/badge/OS-Debian_13-A81D33?style=flat-square&logo=debian&logoColor=white"
-						alt="Debian">
-					<img src="https://img.shields.io/badge/Editor-VSCode-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white"
-						alt="VS Code">
+					<img src="https://img.shields.io/badge/OS-Windows_10_IoT_LTSC-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows">
+					<img src="https://img.shields.io/badge/OS-Debian_13-A81D33?style=flat-square&logo=debian&logoColor=white" alt="Debian">
+					<img src="https://img.shields.io/badge/Editor-VSCode-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white" alt="VS Code">
 				</div>
 
-				<p style="font-size: 12pt; line-height: 1.5;">
-					<strong>I'm Maylan. You can call me</strong> <i>May (or preferrably Ace)</i>!<br>
+				<p>
+					<strong>I'm Maylan. You can call me</strong> <i>May (or just Maylan)</i><br>
 					<em>I make stuff &amp; things :)</em>
 				</p>
-
+				
 				<img src="static/img/char.png"
-					style="float: right; width: 345px; max-width: 100%; margin: 8px 0 12px 24px; display: block;"
-					alt="uh oh" draggable="false" class="no-select" onerror="this.style.display='none'">
+					alt="uh oh"
+					draggable="false"
+					onerror="this.style.display='none'"
+					style="float: right; width: 260px; max-width: 100%; margin: 4px 0 12px 18px; user-select: none; -webkit-user-select: none; pointer-events: none;">
 
-				<h3 class="sec-heading" style="margin-top: 10px; clear: none;">
-					<img src="https://cdn.discordapp.com/emojis/836289639735492691.webp?size=96" width="34"
-						height="34" alt="thonk">
+				<h3 class="sec-heading">
+					<img src="https://cdn.discordapp.com/emojis/836289639735492691.webp?size=96" width="24" height="24" alt="thonk">
 					What am I up to?
 				</h3>
 
@@ -501,35 +330,28 @@
 						It's compatible with everything and only needs a browser! (usually) I host them on
 						Cloudflare Workers/Pages, I rarely use databases unless i'm making something big, so
 						that's that.</li>
+						
 					<li><strong>Game development &amp; Game modding:</strong> Tinkering with Luau, C++, C, and
 						sometimes with game engines too! You can <em>probably</em> know me by me creating <a
 							href="tools/calamus-toolkit.html">Calamus Toolkit</a>, it's a mod menu sorta thing
 						for
 						OneShot.</li>
+						
 					<li><strong>Systems &amp; Reverse-engineering:</strong> I also make stuff! (with real code!
 						and not just web development..) Hot take, but usually <strong>Python is my
 							go-to</strong> as its good for testing small stuff, but <strong>for bigger scale
 							projects</strong>, or <strong>projects that can't go with Python</strong>, I'd go
 						with <em>Rust</em>, <em>C++</em> or <em>C</em> (based on the project)</li>
-					<li><strong><em>Please</em></strong> view the projects panel on the right side for mods and
-						tools that I won't put on GitHub! (psst.. ToS..)</li>
+						
+					<li>Check <strong>Mods / Projects</strong> in the toolbar for mods and tools that I don't host on GitHub!</li>
+					<small>..because of GitHub ToS..</small>
 				</ul>
 
-				<p style="font-size: 11.5pt; color: #d8c8d8; line-height: 1.5; margin-top: 16px;">
-					Although, I don't really make stuff on GitHub, since I have no idea what to make &amp; <strong>I
-						mainly focus on <em>web development</em></strong>, I still have some stuff in my pinned
-					repos!
-				</p>
-				<p style="font-size: 11pt; color: #aaa;">
-					<i>But anyways, That's what I can say about myself on a technical aspect!</i>
-				</p>
-
-				<!-- widgets -->
 				<h3 class="sec-heading">Discord &amp; Current Status</h3>
-				<div style="text-align: center; margin: 14px 0;">
+				<div style="margin: 10px 0;">
 					<a href="https://discord.com/users/946316462182789130" target="_blank">
-						<img src="https://lanyard.cnrad.dev/api/946316462182789130?theme=dark&bg_color=282c34&hideDiscrim=true"
-							alt="discord" style="max-width: 100%; border-radius: 6px;">
+						<img src="https://lanyard.cnrad.dev/api/946316462182789130?theme=dark&bg_color=0f0e11&hideDiscrim=true"
+							alt="discord" style="max-width: 100%; border-radius: 4px;">
 					</a>
 				</div>
 
@@ -537,21 +359,21 @@
 				<div>
 					<a href="https://skillicons.dev" target="_blank">
 						<img src="https://skillicons.dev/icons?i=py,lua,ruby,rust,cpp,c,cs,dotnet,html,css,js"
-							alt="Languages and etc" style="max-width: 100%;">
+							alt="Languages" style="max-width: 100%;">
 					</a>
 				</div>
 
-				<div class="stack-right">
-					<h3 class="sec-heading">Tech Stack</h3>
+				<h3 class="sec-heading">Tech Stack</h3>
+				<div>
 					<a href="https://skillicons.dev" target="_blank">
 						<img src="https://skillicons.dev/icons?i=windows,linux,debian,git,vscode,sublime,discord,bots,robloxstudio,github,supabase,cloudflare,workers"
-							alt="Tech and etc" style="max-width: 100%;">
+							alt="Tech" style="max-width: 100%;">
 					</a>
 				</div>
 
 				<h3 class="sec-heading">Statistics</h3>
-				<div style="text-align: center;">
-					<img src="https://github-activity-chart.vercel.app/graph?username=frizzy-cmd&theme=one-dark&bg_color=282c34&hide_border=true"
+				<div>
+					<img src="https://github-activity-chart.vercel.app/graph?username=frizzy-cmd&theme=one-dark&bg_color=0f0e11&hide_border=true"
 						alt="frizzy-cmd's github activity graph" style="max-width: 100%; border-radius: 4px;">
 					<br><br>
 					<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=frizzy-cmd&theme=dark&layout=compact&size_weight=1&count_weight=0"
@@ -571,44 +393,44 @@
 						</thead>
 						<tbody>
 							<tr>
-								<td><a href="https://maylan.teaa.workers.dev/"
-										target="_blank"><strong>Maylan</strong></a></td>
+								<td><a href="https://maylan.teaa.workers.dev/" target="_blank"><strong>Maylan</strong></a></td>
 								<td>Personal homepage that hosts projects &amp; stuff</td>
 								<td style="text-align: center;"><span class="status-online">Online</span></td>
 								<td style="text-align: center;">Static &amp; dynamic workers</td>
 							</tr>
 							<tr>
-								<td><a href="https://th06-wasm.pages.dev/"
-										target="_blank"><strong>th06-wasm</strong></a></td>
+								<td><a href="https://th06-wasm.pages.dev/" target="_blank"><strong>th06-wasm</strong></a></td>
 								<td>Touhou Koumakyou ~ the Embodiment of Scarlet Devil WebAssembly port</td>
 								<td style="text-align: center;"><span class="status-online">Online</span></td>
 								<td style="text-align: center;">Dynamic pages</td>
 							</tr>
 							<tr>
-								<td><a href="https://pfp.teaa.workers.dev" target="_blank"><strong>pfp</strong></a>
-								</td>
-								<td>A cdn sorta-thing, this site is used when i use my pfp in sites</td>
+								<td><a href="https://th07-wasm.pages.dev/" target="_blank"><strong>th07-wasm</strong></a></td>
+								<td>Touhou Youyoumu ~ Perfect Cherry Blossom WebAssembly port</td>
+								<td style="text-align: center;"><span class="status-online">Online</span></td>
+								<td style="text-align: center;">Dynamic pages</td>
+							</tr>
+							<tr>
+								<td><a href="https://pfp.teaa.workers.dev" target="_blank"><strong>pfp</strong></a></td>
+								<td>A cdn sorta-thing, used when i use my pfp in sites</td>
 								<td style="text-align: center;"><span class="status-online">Online</span></td>
 								<td style="text-align: center;">Worker only</td>
 							</tr>
 							<tr>
-								<td><a href="https://8may.pages.dev" target="_blank"><strong>8may</strong></a>
-								</td>
+								<td><a href="https://8may.pages.dev" target="_blank"><strong>8may</strong></a></td>
 								<td>An image/textboard thingy!</td>
 								<td style="text-align: center;"><span class="status-online">Online</span></td>
 								<td style="text-align: center;">Dynamic pages</td>
 							</tr>
 							<tr>
-								<td><a href="https://oneapple.pages.dev"
-										target="_blank"><strong>OneApple</strong></a>
-								</td>
+								<td><a href="https://oneapple.pages.dev" target="_blank"><strong>OneApple</strong></a></td>
 								<td>Bad Apple!! but OneShot spritefaces</td>
 								<td style="text-align: center;"><span class="status-online">Online</span></td>
 								<td style="text-align: center;">Static pages</td>
 							</tr>
 							<tr>
 								<td><strong>OneShotWebRemake</strong></td>
-								<td>Remaking OneShot in TypeScript (like the core mechanics)</td>
+								<td>Remaking OneShot in TypeScript</td>
 								<td style="text-align: center;"><span class="status-dev">Development</span></td>
 								<td style="text-align: center;">TypeScript</td>
 							</tr>
@@ -620,80 +442,53 @@
 			<div id="latestChangelog"></div>
 		</main>
 
-		<!-- projects right -->
-		<aside class="panel-card right-sidebar">
-			<h3 class="proj-group-title">Current Projects</h3>
-			<div class="proj-links">
-				<a href="tools/ling-launcher.html" class="proj-link-item">Ling Launcher <span
-						class="proj-tag">[!!]</span></a>
-				<a href="tools/p-settings-generate.html" class="proj-link-item">Alula Editor <span class="proj-tag">Save
-						editor</span></a>
-				<a href="tools/cedric-reader.html" class="proj-link-item">Cedric Reader <span class="proj-tag">Save
-						reader</span></a>
-				<a href="tools/calamus-toolkit.html" class="proj-link-item">Calamus Toolkit <span
-						class="proj-tag">Toolkit</span></a>
-				<a href="tools/rue-studio.html" class="proj-link-item">Rue Studio <span class="proj-tag">Scene
-						maker</span></a>
-				<a href="tools/onepresence.html" class="proj-link-item">OnePresence <span class="proj-tag">Discord
-						RPC</span></a>
-				<a href="tools/magpie-collector.html" class="proj-link-item">Magpie Collector <span
-						class="proj-tag">Logger</span></a>
+		<aside class="sidebar">
+			<div class="page-inner">
+				<div class="side-head">
+					<img src="https://pfp.teaa.workers.dev" alt="Maylan" class="side-pfp">
+					<div>
+						<h2 class="side-name">Maylan</h2>
+						<div class="side-handle">maylan.html &middot; he/him</div>
+					</div>
+				</div>
+
+				<div class="widget">
+					<div class="widget-title">Profile</div>
+					<div class="widget-body">
+						<ul class="profile-meta">
+							<li>Software Engineering</li>
+							<li>South East Asia</li>
+							<li><span id="localTimeDisplay">??:??</span> (UTC +08:00)</li>
+							<li><a href="mailto:support.kipsite@gmail.com">support.kipsite@gmail.com</a></li>
+							<li><a href="mailto:thatsmaylan@proton.me">thatsmaylan@proton.me</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="widget">
+					<div class="widget-title">Links</div>
+					<div class="quick-links">
+						<a class="pill-link" href="https://github.com/frizzy-cmd" target="_blank">GitHub</a>
+						<a class="pill-link" href="https://codeberg.org/kipkat" target="_blank">Codeberg</a>
+						<a class="pill-link" href="https://discordapp.com/users/946316462182789130" target="_blank">Discord</a>
+						<a class="pill-link" href="https://www.roblox.com/users/3005052340/profile" target="_blank">Roblox</a>
+						<a class="pill-link" href="https://www.tiktok.com/@maylan.html" target="_blank">TikTok</a>
+					</div>
+				</div>
+
+				<div class="widget">
+					<div class="widget-title">Latest commit to frizzy-cmd/Maylan</div>
+					<div class="widget-body" id="githubCommitContainer">Loading..</div>
+				</div>
 			</div>
-
-			<h3 class="proj-group-title">Tools</h3>
-			<div class="proj-links">
-
-				<a href="tools/textbox-generator.html" class="proj-link-item">Textbox Generator <span
-						class="proj-tag">Dialogue</span></a>
-				<a href="tools/textbox-typing.html" class="proj-link-item">Textbox Typing <span
-						class="proj-tag">Typing</span></a>
-				<a href="tools/audio-index.html" class="proj-link-item">Audio Index <span class="proj-tag">Audio
-						files</span></a>
-				<a href="tools/graphics-index.html" class="proj-link-item">Graphics Index <span class="proj-tag">Graphic
-						files</span></a>
-				<a href="tools/twm-diagnostics.html" class="proj-link-item">TWM Diagnostics <span
-						class="proj-tag">Debugger</span></a>
-			</div>
-
-			<h3 class="proj-group-title">Community</h3>
-			<div class="proj-links">
-				<a href="community/onemsg.html" class="proj-link-item">OneMessage <span class="proj-tag">Post a
-						message</span></a>
-				<a href="blog" class="proj-link-item">Blog <span class="proj-tag">Posts</span></a>
-				<a href="info/changelog.html" class="proj-link-item">Changelog <span class="proj-tag">Updates</span></a>
-
-
-				<a href="info/settings.html" class="proj-link-item">Settings <span
-						class="proj-tag">Configuration</span></a>
-				<a href="info/legal.html" class="proj-link-item">Legal <span class="proj-tag">Policy</span></a>
-			</div>
-
-			<div style="font-size: 10pt; color: #aaa; margin-bottom: 12px;">..and more coming soon..</div>
-
-			<div id="githubCommitContainer"></div>
 		</aside>
 	</div>
 
-	<div id="footer">
-		This website was made by <a href="https://github.com/frizzy-cmd" target="_blank">Maylan</a> |
+	<footer id="footer">
+		Made by <a href="https://github.com/frizzy-cmd" target="_blank">Maylan</a> |
 		<a href="info/legal.html">Legal</a> |
 		<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>
-
-		<div class="theme-picker">
-			<span>Theme: </span>
-			<select id="themeSelect" class="theme-dropdown">
-				<option value="theme-barrens">The Barrens (Purple)</option>
-				<option value="theme-refuge">The Refuge (Pink/Red)</option>
-				<option value="theme-glen">The Glen (Emerald Green)</option>
-			</select>
-		</div>
-	</div>
-
-	<div id="sub-footer">
-		OneShot and its assets are property of Future Cat LLC.
-		<br><br>
-		Message support.kipsite@gmail.com for any inquiries/copyright issues
-	</div>
+	</footer>
 
 	<script>
 		function updTm() {
@@ -702,23 +497,10 @@
 			var now = new Date();
 			var utc = now.getTime() + (now.getTimezoneOffset() * 60000);
 			var myt = new Date(utc + (3600000 * 8));
-			var h = String(myt.getHours()).padStart(2, '0');
-			var m = String(myt.getMinutes()).padStart(2, '0');
-			el.innerText = h + ':' + m;
+			el.innerText = String(myt.getHours()).padStart(2, '0') + ':' + String(myt.getMinutes()).padStart(2, '0');
 		}
 		updTm();
 		setInterval(updTm, 15000);
-
-		// for phone users and etc
-		(function () {
-			var isMobile = window.innerWidth <= 760 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-			if (isMobile && !sessionStorage.getItem('is_aware_that_projects_is_down_below_cuz_on_mobile')) {
-				sessionStorage.setItem('is_aware_that_projects_is_down_below_cuz_on_mobile', '1');
-				setTimeout(function () {
-					alert("Hey, seems like you're on a mobile device. Projects are listed way below, so scroll down for projects, or you can read my lovely homepage! Thanks for visiting!");
-				}, 300);
-			}
-		})();
 	</script>
 </body>
 

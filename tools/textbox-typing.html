@@ -27,9 +27,11 @@
 
 	<link rel="icon" type="image/png" href="https://maylan.teaa.workers.dev/static/img/iconlight.png">
 	<link rel="stylesheet" href="static/styles.css">
+		<link rel="stylesheet" href="static/legacy.css">
+		<script src="static/js/site-chrome.js" defer></script>
 	<title>Textbox Typing - Maylan's Homepage</title>
 
-	<script src="static/js/theme-switcher.js"></script>
+	<script src="static/js/client.js"></script>
 	<!-- Essentials. -->
 	<script src="static/js/oneshot-font20.js" defer></script>
 	<script src="static/js/textbox-core.js" defer></script>
@@ -42,143 +44,50 @@
 	<script src="static/js/site-announcement.js" defer></script>
 
 	<style>
-		#tt-wrap {
-			text-align: center;
-			margin: 12px 0 18px 0;
-		}
-
-		#tt-canvas {
-			max-width: 100%;
-			height: auto;
-			border: 2px solid var(--box-border);
-			image-rendering: pixelated;
-			cursor: pointer;
-		}
-
-		.tb-btn-row {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 10px;
-			justify-content: center;
-			margin-top: 12px;
-		}
-
-		.tb-btn-row .btn {
-			margin: 4px 0;
-			width: auto !important;
-			min-width: 150px;
-			font-size: 12pt;
-			padding: 6px 12px;
-		}
-
-		.tb-row {
-			margin-bottom: 14px;
-		}
-
-		.tb-row label {
-			display: block;
-			margin-bottom: 5px;
-			font-size: 13pt;
-		}
-
-		.tb-row select,
-		.tb-row textarea,
-		.tb-row input[type="number"],
-		.tt-card select,
-		.tt-card textarea,
-		.tt-card input[type="number"],
-		#tt-json {
-			box-sizing: border-box;
-			background: var(--input-bg);
-			color: #ffffff;
-			border: 1px solid var(--input-border);
-			font-family: Terminus, monospace;
-			font-size: 13pt;
-			padding: 6px;
-		}
-
-		.tb-row select,
-		.tb-row textarea,
-		.tb-row input[type="number"],
-		#tt-json {
-			width: 100%;
-		}
-
-		.tb-cols {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 18px;
-			margin: 14px 0;
-		}
-
-		.tb-cols .tb-row {
-			flex: 1;
-			min-width: 160px;
-			margin-bottom: 0;
-		}
-
-		.tb-hint {
-			font-size: 10pt;
-			color: #c8b8c8;
-		}
-
-		#tt-debug {
-			font-size: 10.5pt;
-			color: #c8b8c8;
-			text-align: center;
-			min-height: 1.4em;
-		}
-
-		.tb-credit {
-			font-size: 10.5pt;
-			color: #c8b8c8;
-			line-height: 1.5;
-		}
-
-		/* cards */
 		.tt-card {
-			border: 2px solid var(--box-border);
-			background: rgba(0, 0, 0, .18);
-			padding: 12px;
+			background: var(--bg-inset);
+			border: 1px solid var(--border-subtle);
+			border-radius: 6px;
+			padding: 12px 14px;
 			margin-bottom: 12px;
 		}
-
 		.tt-card.sel {
-			border-color: var(--header-subtitle);
+			border-color: var(--accent-main);
 		}
-
 		.tt-card-head {
 			display: flex;
-			flex-wrap: wrap;
 			justify-content: space-between;
 			align-items: center;
+			flex-wrap: wrap;
 			gap: 8px;
 			margin-bottom: 10px;
-			font-size: 13pt;
+			padding-bottom: 8px;
+			border-bottom: 1px solid var(--border-subtle);
 		}
-
-		.tt-card .btn {
+		.tb-btn-row .btn,
+		.tt-card-row .btn {
+			display: inline-block !important;
 			width: auto !important;
-			min-width: 0;
-			padding: 2px 8px;
-			font-size: 11pt;
-			margin: 2px;
+			margin: 0 !important;
 		}
-
+		.tt-card-row input[type="number"] {
+			width: 112px;
+		}
 		.tt-card-body {
 			display: flex;
 			gap: 12px;
 			align-items: flex-start;
 		}
-
 		.tt-thumb {
-			width: 72px;
-			height: 72px;
+			width: 64px;
+			height: 64px;
+			object-fit: contain;
+			background: #000000;
+			border: 1px solid var(--box-border);
+			border-radius: 4px;
+			flex-shrink: 0;
 			image-rendering: pixelated;
-			border: 2px solid var(--box-border);
-			flex: none;
 		}
-
 		.tt-card-fields {
 			flex: 1;
 			min-width: 0;
@@ -186,84 +95,64 @@
 			flex-direction: column;
 			gap: 8px;
 		}
-
 		.tt-pick {
 			display: flex;
-			flex-wrap: wrap;
 			gap: 8px;
+			flex-wrap: wrap;
 		}
-
-		.tt-pick select {
-			flex: 1;
-			min-width: 130px;
+		.tt-card select,
+		.tt-card input[type="number"],
+		.tt-card textarea {
+			background: var(--bg-content);
+			color: var(--text-main);
+			border: 1px solid var(--input-border);
+			border-radius: 4px;
+			padding: 5px 8px;
+			font-family: inherit;
+			font-size: 12pt;
+			box-sizing: border-box;
 		}
-
 		.tt-card textarea {
 			width: 100%;
+			font-family: mfont, monospace;
+			resize: vertical;
 		}
-
 		.tt-card-row {
 			display: flex;
+			gap: 10px;
 			flex-wrap: wrap;
 			align-items: center;
-			gap: 12px;
-			font-size: 11pt;
 		}
-
+		.tt-card-row label {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			font-size: 11.5pt;
+			color: var(--text-muted);
+		}
 		.tt-card-row input[type="number"] {
-			width: 90px;
-			font-size: 11pt;
-			padding: 2px 4px;
+			width: 84px;
 		}
-
-		/* export info box */
-		#tx-info {
+		#tt-wrap {
 			display: flex;
-			flex-wrap: wrap;
-			gap: 16px;
-			border: 2px solid var(--box-border);
-			background: rgba(0, 0, 0, .18);
-			padding: 12px 14px;
-			margin: 10px 0 14px 0;
-			font-size: 11pt;
-			line-height: 1.5;
-		}
-
-		#tx-info > div {
-			flex: 1;
-			min-width: 220px;
-		}
-
-		#tx-info ul {
-			margin: 6px 0 0 0;
-			padding-left: 18px;
-			color: #e6dce6;
-		}
-
-		#tx-info li {
-			margin-bottom: 4px;
-		}
-
-		#tx-status {
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
-			margin-top: 8px;
-			min-height: 1.4em;
 		}
-
-		details {
-			margin: 14px 0;
+		#tt-canvas {
+			display: block;
+			margin: 0 auto 10px auto;
+			max-width: 100%;
+			height: auto;
 		}
-
-		summary {
-			cursor: pointer;
-			font-size: 13pt;
-			margin-bottom: 8px;
-		}
-
-		@media (max-width: 520px) {
-			.tt-card-body {
-				flex-direction: column;
-			}
+		.tb-btn-row {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 10px;
+			width: 100%;
+			margin: 12px 0;
 		}
 	</style>
 </head>
@@ -441,19 +330,6 @@
 		This website was made by <a href="https://github.com/frizzy-cmd" target="_blank">Maylan</a> |
 		<a href="info/legal.html">Legal</a> |
 		<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>
-
-		<div class="theme-picker">
-			<span>Theme: </span>
-			<select id="themeSelect" class="theme-dropdown">
-				<option value="theme-barrens">The Barrens (Purple)</option>
-				<option value="theme-refuge">The Refuge (Pink/Red)</option>
-				<option value="theme-glen">The Glen (Emerald Green)</option>
-			</select>
-		</div>
-	</div>
-
-	<div id="sub-footer">
-		OneShot and its assets are property of Future Cat LLC.
 	</div>
 </body>
 

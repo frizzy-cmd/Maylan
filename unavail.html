@@ -1,197 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="title" content="Site not OK">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#5a207f">
+<head>
+	<meta charset="UTF-8">
+	<base href="/">
+	<meta name="title" content="Site not OK">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#e03131">
 
-        <link rel="icon" type="image/png" href="static/img/icon.png">
-        <link rel="stylesheet" href="static/styles.css">
-        <script src="static/js/theme-switcher.js"></script>
-        <script src="static/js/check-status.js" defer></script>
-        <script src="static/js/solstice-puzzle.js" defer></script>
-        <script src="static/js/alert-sound.js"></script>
-        <title>Unavailable - Maylan's Homepage</title>
+	<link rel="icon" type="image/png" href="static/img/icon.png">
+	<link rel="stylesheet" href="static/styles.css">
+	<script src="static/js/client.js"></script>
+	<script src="static/js/site-chrome.js" defer></script>
+	<script src="static/js/check-status.js" defer></script>
+	<script src="static/js/unavail.js" defer></script>
+	<script src="static/js/alert-sound.js"></script>
+	<title>Unavailable - Maylan's Homepage</title>
 
-        <style>
-            html, body {
-                margin: 0;
-                padding: 0;
-                width: 100%;
-                min-height: 100vh;
-                overflow-y: auto;
-                background: var(--bg-main, #200530);
-            }
+	<style>
+		.unavail-wrap {
+			max-width: 960px;
+			width: 94%;
+			margin: 18px auto 14px;
+			padding: 12px 0;
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			justify-content: center;
+			gap: 32px;
+		}
 
-            .page-wrapper {
-                width: 100%;
-                min-height: 100vh;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                align-items: center;
-                box-sizing: border-box;
-                padding: 16px 20px;
-            }
+		.unavail-gif {
+			max-width: 100%;
+			max-height: 320px;
+			width: auto;
+			height: auto;
+			object-fit: contain;
+			flex-shrink: 0;
+		}
 
-            #header {
-                margin: 0;
-                text-align: center;
-                flex-shrink: 0;
-            }
+		.unavail-card {
+			width: 480px;
+			max-width: 100%;
+			padding: 22px 26px;
+			border: 1px solid var(--border-soft);
+			border-radius: 6px;
+			background: var(--bg-content);
+			box-sizing: border-box;
+			text-align: center;
+		}
 
-            #header #subtitle {
-                margin-top: -6px;
-            }
+		.unavail-card h3 {
+			margin: 0 0 12px 0;
+			font-size: 20px;
+			line-height: 1.25;
+			color: var(--gold-main);
+		}
 
-            .main-content {
-                flex: 1;
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                justify-content: center;
-                gap: 32px;
-                width: 100%;
-                max-width: 950px;
-                padding: 10px 0;
-            }
+		.unavail-card p {
+			margin: 0 0 16px 0;
+			font-size: 13px;
+			line-height: 1.5;
+			color: var(--text-main);
+		}
 
-            .alula-cal {
-                height: auto;
-                max-height: 320px;
-                object-fit: contain;
-                flex-shrink: 0;
-            }
+		.note-box {
+			background: var(--bg-inset);
+			border: 1px solid var(--border-soft);
+			padding: 10px 14px;
+			margin-bottom: 16px;
+			border-radius: 4px;
+			color: var(--gold-soft);
+			font-size: 12px;
+		}
 
-            .unavail-card {
-                width: 480px;
-                max-width: 100%;
-                padding: 24px 28px;
-                border: 4px solid var(--msg-border, #fa9040);
-                background: var(--msg-bg, rgba(48, 24, 48, 0.5));
-                box-shadow: 0px 0px 6px 2px var(--msg-border, #fa9040), var(--msg-border, #fa9040) 0px 0px 32px inset;
-                box-sizing: border-box;
-                text-align: center;
-            }
+		.btn-check {
+			display: block;
+			width: 100%;
+			padding: 10px 14px;
+			border: 1px solid var(--accent-main);
+			border-bottom: 4px solid var(--border-soft);
+			border-radius: 4px;
+			color: var(--text-main);
+			text-align: center;
+			background: var(--accent-dark);
+			font-family: inherit;
+			font-size: 13px;
+			font-weight: 700;
+			cursor: pointer;
+			box-sizing: border-box;
+		}
 
-            .unavail-card h3 {
-                margin: 0 0 14px 0;
-                font-size: 20pt;
-                line-height: 1.25;
-                color: var(--header-subtitle, #fa9040);
-                text-shadow: 0px 0px 4px var(--header-shadow, #fa7060);
-            }
+		.btn-check:hover {
+			background: var(--accent-hover);
+		}
 
-            .unavail-card p {
-                margin: 0 0 18px 0;
-                font-size: 12.5pt;
-                line-height: 1.5;
-                color: #ffffff;
-            }
+		.btn-check:active {
+			border-bottom-width: 2px;
+			transform: translateY(2px);
+		}
 
-            .note-box {
-                background: rgba(16, 4, 24, 0.85);
-                border: 1px solid var(--header-subtitle, #fa9040);
-                padding: 10px 14px;
-                margin-bottom: 18px;
-                border-radius: 4px;
-                color: var(--header-subtitle, #fa9040);
-                font-size: 12pt;
-            }
+		@media (max-width: 750px) {
+			.unavail-wrap {
+				flex-direction: column;
+				gap: 16px;
+			}
+			.unavail-gif {
+				max-height: 200px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div id="header">
+		<a href="index.html" style="text-decoration: none;">
+			<img id="logo" src="static/img/logo.png" alt="OneShot Logo">
+		</a>
+		<!-- <div id="subtitle" style="color: var(--accent-main);">d</div> -->
+	</div>
 
-            .btn-check {
-                display: block;
-                width: 100%;
-                padding: 10px;
-                border: 0;
-                border-bottom: 6px solid var(--btn-border, #603010);
-                color: white;
-                text-align: center;
-                background: var(--btn-bg, #ba6a30);
-                font-family: Terminus, monospace;
-                font-size: 13.5pt;
-                cursor: pointer;
-                box-sizing: border-box;
-            }
+	<main class="unavail-wrap">
+		<img src="static/sitedown/404.gif" class="unavail-gif" alt="404">
 
-            .btn-check:active {
-                border-bottom-width: 2px;
-                transform: translateY(4px);
-            }
+		<div class="unavail-card">
+			<h3>The World Machine is currently offline.</h3>
+			<p>
+				Sorry, but the website is currently offline, usually for maintenance or updates. Please check back shortly!
+			</p>
 
-            #footer {
-                margin: 0;
-                text-align: center;
-                flex-shrink: 0;
-                padding-top: 8px;
-            }
+			<div id="adminNoteBox" class="note-box" style="display: none;">
+				<strong>Note:</strong> <span id="adminNoteText">undefined</span>
+			</div>
 
-            @media (max-height: 850px) {
-                .alula-cal {
-                    max-height: 260px;
-                }
-                .page-wrapper {
-                    padding: 12px 20px;
-                }
-            }
+			<button onclick="checkStatus(true)" class="btn-check">Re-check status</button>
+		</div>
+	</main>
 
-            @media (max-width: 750px) {
-                .main-content {
-                    flex-direction: column;
-                    gap: 16px;
-                }
-                .alula-cal {
-                    height: 180px;
-                }
-                .unavail-card {
-                    width: 100%;
-                }
-            }
-
-            /* i swear to fucking god */
-            /* if raven gave me ai gen code i will SWOON him */
-            /* claude ass comments omfg */
-
-            /* i asked him for a padding issue for this page */
-        </style>
-    </head>
-    <body>
-        <div class="page-wrapper">
-            <div id="header">
-                <a href="index.html" style="text-decoration: none;">
-                    <img id="logo" src="static/img/logo.png" alt="OneShot Logo">
-                </a>
-                <div id="subtitle" style="color: #c92f24;">[No provider of 'world-machine' found.]</div>
-            </div>
-
-            <div class="main-content">
-                <img src="static/sitedown/c2.png" class="alula-cal" alt="A cute duo!">
-                <div class="unavail-card">
-                    <h3>The World Machine is currently offline.</h3>
-                    <p>
-                        Sorry, but the site is currently offline, usually for maintenance or updates. Please check back shortly!
-                    </p>
-
-                    <div id="adminNoteBox" class="note-box" style="display: none;">
-                        <strong>Note:</strong> <span id="adminNoteText">undefined</span>
-                    </div>
-
-                    <button onclick="checkStatus(true)" class="btn-check">Re-check status</button>
-                </div>
-            </div>
-
-            <div id="footer">
-                503 Service Unavailable
-                <div class="theme-picker">
-                    <span>Theme: </span>
-                    <select id="themeSelect" class="theme-dropdown">
-                        <option value="theme-barrens">The Barrens (Purple)</option>
-                        <option value="theme-refuge">The Refuge (Pink/Red)</option>
-                        <option value="theme-glen">The Glen (Emerald Green)</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-    </body>
+	<div id="footer">
+        503 Service Unavailable |
+		This website was made by <a href="https://github.com/frizzy-cmd" target="_blank">Maylan</a> |
+		<a href="info/legal.html">Legal</a> |
+		<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>
+	</div>
+</body>
 </html>

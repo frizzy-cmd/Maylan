@@ -10,7 +10,9 @@
 
 		<link rel="icon" type="image/png" href="static/img/iconlight.png">
 		<link rel="stylesheet" href="static/styles.css">
-		<script src="static/js/theme-switcher.js"></script>
+		<link rel="stylesheet" href="static/legacy.css">
+		<script src="static/js/site-chrome.js" defer></script>
+		<script src="static/js/client.js"></script>
 		<script src="static/js/site-announcement.js" defer></script>
 		<script src="static/js/changelog.js" defer></script>
 		<title>Changelog - Maylan's Homepage</title>
@@ -27,87 +29,72 @@
 				min-width: 200px;
 				padding: 8px 12px;
 				background: var(--input-bg);
-				color: #ffffff;
-				border: 2px solid var(--box-border);
-				font-family: Terminus, monospace;
+				color: var(--text-main);
+				border: 1px solid var(--box-border);
+				font-family: inherit;
 				font-size: 13pt;
 				box-sizing: border-box;
-				border-radius: 3px;
+				border-radius: 4px;
 			}
 			.cat-select {
 				width: 220px;
 				padding: 8px;
 				background: var(--input-bg);
-				color: #ffffff;
-				border: 2px solid var(--box-border);
-				font-family: Terminus, monospace;
+				color: var(--text-main);
+				border: 1px solid var(--box-border);
+				font-family: inherit;
 				font-size: 12pt;
-				border-radius: 3px;
+				border-radius: 4px;
 				cursor: pointer;
 			}
 			.changelog-card {
-				background: rgba(18, 6, 28, 0.85);
-				border: 2px solid var(--box-border);
+				background: var(--bg-content);
+				border: 1px solid var(--box-border);
 				padding: 20px;
 				margin-bottom: 20px;
 				border-radius: 6px;
-				box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
 			}
 			.changelog-header {
 				display: flex;
 				justify-content: space-between;
 				align-items: center;
-				border-bottom: 1px solid var(--box-border);
+				border-bottom: 1px solid var(--border-subtle);
 				padding-bottom: 10px;
 				margin-bottom: 12px;
 				flex-wrap: wrap;
 				gap: 8px;
 			}
 			.ver-tag {
-				background: var(--box-border);
-				color: var(--header-subtitle);
+				background: var(--bg-banner-dark);
+				color: var(--gold-soft);
 				padding: 4px 10px;
 				font-size: 12pt;
 				font-weight: bold;
 				border-radius: 4px;
-				border: 1px solid var(--header-subtitle);
+				border: 1px solid var(--accent-dark);
 			}
 			.cat-tag {
-				background: var(--input-bg);
-				color: #aaa;
+				background: var(--bg-inset);
+				color: var(--text-muted);
 				padding: 2px 8px;
 				font-size: 10pt;
-				border-radius: 3px;
+				border-radius: 4px;
+				border: 1px solid var(--border-subtle);
 				margin-left: 8px;
 			}
 			.changelog-title {
 				font-size: 16pt;
-				color: #ffffff;
+				color: var(--text-main);
 				margin: 10px 0;
 			}
 			.changes-list {
 				margin: 10px 0 0 0;
 				padding-left: 20px;
-				color: #e0d0e0;
+				color: var(--text-main);
 				font-size: 12pt;
 				line-height: 1.6;
 			}
-			.changes-list li {
-				margin-bottom: 6px;
-			}
-
-			#noscriptWarn {
-				text-align: center;
-				color: #ff8888;
-				font-size: 13pt;
-				max-width: 460px;
-				margin: 80px auto;
-				padding: 20px;
-				border: 3px solid #701538;
-				background: rgba(18, 6, 28, 0.9);
-				border-radius: 4px; 
-				/* CSS snippet taken from check.html lol */
-			}
+			.changes-list li { margin-bottom: 6px; }
 		</style>
 	</head>
 	<body>
@@ -155,20 +142,7 @@
 			This website was made by <a href="https://github.com/frizzy-cmd" target="_blank">Maylan</a> | 
 			<a href="index.html">Homepage</a> | 
 			<a href="legal.html">Legal</a> | 
-			<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>
-
-			<div class="theme-picker">
-				<span>Theme: </span>
-				<select id="themeSelect" class="theme-dropdown">
-					<option value="theme-barrens">The Barrens (Purple)</option>
-					<option value="theme-refuge">The Refuge (Pink/Red)</option>
-					<option value="theme-glen">The Glen (Emerald Green)</option>
-				</select>
-			</div>
-		</div>
-
-		<div id="sub-footer">
-			OneShot and its assets are property of Future Cat LLC.
+			<a href="https://github.com/frizzy-cmd/NRHomepage" target="_blank">Source Code</a>	
 		</div>
 	</body>
 </html>

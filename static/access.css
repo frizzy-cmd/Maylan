@@ -1,0 +1,111 @@
+/* access.css
+ * accessibility + twm cursor stuff. used to live in styles.css before total redesign
+ * (settings page / theme-switcher.js toggle these classes on <body>)
+ * legacy.css imports this.. new index needs its own <link> to it
+ */
+
+@font-face {
+	font-family: OpenDyslexic;
+	src: url("opendyslexic/OpenDyslexic-Regular.otf");
+}
+@font-face {
+	font-family: OpenDyslexic;
+	src: url("opendyslexic/OpenDyslexic-Bold.otf");
+	font-weight: bold;
+}
+@font-face {
+	font-family: OpenDyslexic;
+	src: url("opendyslexic/OpenDyslexic-Italic.otf");
+	font-style: italic;
+}
+@font-face {
+	font-family: OpenDyslexic;
+	src: url("opendyslexic/OpenDyslexic-BoldItalic.otf");
+	font-weight: bold;
+	font-style: italic;
+}
+
+body.twm-cursor,
+body.twm-cursor a,
+body.twm-cursor button,
+body.twm-cursor input,
+body.twm-cursor select,
+body.twm-cursor textarea,
+body.twm-cursor label,
+body.twm-cursor div {
+	cursor: url("img/twmcursor.png"), auto !important;
+}
+
+body.access-dyslexia, body.access-dyslexia * {
+	font-family: OpenDyslexic, sans-serif !important;
+}
+
+body.access-font-small { zoom: 0.88; }
+body.access-font-large { zoom: 1.2; }
+
+body.access-high-contrast {
+	--bg-main: #000000;
+	--bg-content: #000000;
+	--bg-sidebar: #000000;
+	--bg-inset: #000000;
+	--bg-banner-dark: #000000;
+	--nav-bg: #000000;
+	--accent-main: #ffffff;
+	--accent-dark: #000000;
+	--accent-hover: #1a1a1a;
+	--accent-soft: #00ffff;
+	--border-soft: #ffffff;
+	--border-subtle: #ffffff;
+	--gold-main: #ffff00;
+	--gold-soft: #ffff00;
+	--text-main: #ffffff;
+	--text-muted: #dddddd;
+
+	--header-subtitle: #ffff00;
+	--link-color: #00ffff;
+	--msg-bg: #000000;
+	--msg-border: #ffffff;
+	--box-bg: #000000;
+	--box-border: #ffffff;
+	--input-bg: #1a1a1a;
+	--input-border: #ffffff;
+	--btn-bg: #ffff00;
+	--btn-border: #000000;
+	--btn-hi: #ffff00;
+}
+
+body.access-high-contrast, body.access-high-contrast * {
+	text-shadow: none !important;
+	box-shadow: none !important;
+	filter: none !important;
+}
+
+body.access-high-contrast .btn,
+body.access-high-contrast #box input[type=button],
+body.access-high-contrast #box input[type=submit] {
+	color: #000000 !important;
+}
+
+body.access-high-contrast .nav-link.active,
+body.access-high-contrast .nav-trigger.active {
+	background: #ffff00;
+	color: #000000;
+}
+
+body.access-high-contrast code {
+	background: #1a1a1a;
+	color: #00ffff;
+	border-color: #ffffff;
+}
+
+body.access-reduced-motion, body.access-reduced-motion * {
+	animation: none !important;
+	transition: none !important;
+	scroll-behavior: auto !important;
+}
+body.access-reduced-motion #starfield {
+	display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	#starfield { display: none; }
+}

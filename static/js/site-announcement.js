@@ -1,8 +1,6 @@
 // site-announcement.js
 // OMG! FINALLY REWRITTEN AND FIXED BUG! YES!
 
-// btw im pushing this to prod w/o testing bc why not its like russian roulette
-
 let curAnnonTxt = '';
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -23,31 +21,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 		const bar = document.createElement('div');
 		bar.id = 'siteAnnouncementBar';
-		bar.style.cssText = `
-			position: fixed;
-			bottom: 0; left: 0; right: 0;
-			background: #b71c1c;
-			color: #ffffff;
-			border-top: 3px solid #ff5252;
-			padding: 10px 20px;
-			font-family: Terminus, monospace;
-			font-size: 13pt;
-			text-align: center;
-			z-index: 99999;
-			box-shadow: 0 -4px 16px rgba(0,0,0,0.5);
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-		`;
+		bar.className = 'header-thing';
+		bar.style.cssText = 'display: flex; justify-content: space-between; align-items: center; gap: 12px;';
 
 		bar.innerHTML = `
-			<div style="flex: 1; text-align: center;">
-				<strong></strong> ${escapeHtml(data.text)}
-			</div>
-			${data.closable ? `<button onclick="closeSiteAnnouncement()" style="background: transparent; color: #fff; border: 0; font-size: 14pt; cursor: pointer; margin-left: 12px;">✖</button>` : ''}
+			<div><b>Site Announcement:</b> ${escapeHtml(data.text)}</div>
+			${data.closable ? `<button type="button" onclick="closeSiteAnnouncement()" aria-label="Dismiss" style="background: transparent; color: inherit; border: 0; font-size: 16px; cursor: pointer;">✖</button>` : ''}
 		`;
 
-		document.body.appendChild(bar);
+		// under the toolbar, or top of the page if the page has none
+		const tb = document.querySelector('.toolbar');
+		if (tb) {
+			tb.insertAdjacentElement('afterend', bar);
+		} else {
+			document.body.insertBefore(bar, document.body.firstChild);
+		}
 	} catch (e) {}
 });
 
@@ -55,9 +43,8 @@ function closeSiteAnnouncement() {
 	const bar = document.getElementById('siteAnnouncementBar');
 	if (bar) bar.style.display = 'none';
 
-	const txt = curAnnonTxt || (bar ? bar.textContent.replace('✖', '').trim() : '');
-	if (txt) {
-		sessionStorage.setItem('dismissed_site_announcement', txt);
+	if (curAnnonTxt) {
+		sessionStorage.setItem('dismissed_site_announcement', curAnnonTxt);
 	}
 }
 

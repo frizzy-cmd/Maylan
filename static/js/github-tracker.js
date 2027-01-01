@@ -17,9 +17,9 @@ document.addEventListener('DOMContentLoaded', async () => {	const commitContaine
 				<strong style="color: var(--header-subtitle);">Latest commit:</strong><br>
 				<span>Committed by: <strong>Maylan</strong></span> |  
 				<span>Date: ${formattedDate}</span><br>
-				<span>UniqueID: <code>#${shortSha}</code></span> | 
+				<span>ShortSHA: <code>#${shortSha}</code></span> | 
 				<span>Commit: <em>"${message}"</em></span> |
-				<span>Build: <strong>115</strong></span>
+				<span>Build: <strong>122</strong></span>
 			</div>
 		`;
 	} catch (e) {

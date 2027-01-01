@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		var fontOk = checkTerminusLoaded();
 		setText('diagFont', fontOk ? 'Loaded' : 'Missing');
 		if (!fontOk) {
-			detectedSquares.push('Terminus font did not load');
+			// detectedSquares.push('Terminus font did not load');
 		}
 
 		// browser, context, worker, crypto, visibility, theme

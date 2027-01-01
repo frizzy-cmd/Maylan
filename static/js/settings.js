@@ -114,10 +114,10 @@ document.addEventListener('DOMContentLoaded', function () {
 			else if (theme === 'theme-refuge') themeRegion = 'Refuge';
 			else if (theme === 'theme-glen') themeRegion = 'Glen';
 
-			if ((categoryName === 'Barrens' || categoryName === 'Glen' || categoryName === 'Refuge') && categoryName !== themeRegion) {
-				var confirmMatch = confirm('The current wallpaper (' + categoryName + ') and theme (' + themeRegion + ') selected don\'t match well. Still continue?');
-				if (!confirmMatch) return;
-			}
+			// if ((categoryName === 'Barrens' || categoryName === 'Glen' || categoryName === 'Refuge') && categoryName !== themeRegion) {
+			// 	var confirmMatch = confirm('The current wallpaper (' + categoryName + ') and theme (' + themeRegion + ') selected don\'t match well. Still continue?');
+			// 	if (!confirmMatch) return;
+			// }
 		}
 
 		if (type === 'custom') val = currentWpVal;

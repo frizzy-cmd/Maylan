@@ -2,6 +2,19 @@
 
 var WHAT_CHANGED = [
 	{
+		version: "v2.5.0",
+		date: "January 1, 2027",
+		category: "Website",
+		title: "Total Site Redesign",
+		changes: [
+			"HAPPY NEW YEARS EVERYBODY!! WELCOME TO 2027!!",
+			"As part of it being 2027, I've redesigned the entire website :) It should be more user & eye friendly now, so that's that!",
+			"Longley, OT1C: Contributed",
+			"Maylan: Deprecated Terminus font & theme checking in TWM Diagnostics",
+			"Maylan: Deprecated themes as it is obsolete for the site redesign."
+		]
+	},
+	{
 		version: "v2.4.4",
 		date: "December 22, 2026",
 		category: "Website",
