@@ -2,6 +2,16 @@
 
 var WHAT_CHANGED = [
 	{
+		version: "v2.5.1",
+		date: "January 2, 2027",
+		category: "Website",
+		title: "Minor Fixes & Changes",
+		changes: [
+			"Removed some buttons in the settings page that was used for the old theme thing",
+			"Updated the text in 404 page"
+		]
+	},
+	{
 		version: "v2.5.0",
 		date: "January 1, 2027",
 		category: "Website",

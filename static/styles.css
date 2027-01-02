@@ -7,26 +7,29 @@
 }
 
 :root {
-	--bg-main: #0f0e11;
-	--bg-content: #17161a;
-	--bg-sidebar: #222026;
-	--bg-inset: #09080a;
-	--bg-banner-dark: #1a0709;
-	--nav-bg: #141317;
+	--bg-main: #0c100f;
+	--bg-content: #131917;
+	--bg-sidebar: #1b2421;
+	--bg-inset: #080b0a;
+	--bg-banner-dark: #102119;
+	--nav-bg: #101614;
 
-	--accent-main: #e03131;
-	--accent-dark: #991b1b;
-	--accent-hover: #b91c1c;
-	--accent-soft: #fca5a5;
-	--border-soft: #5c1216;
-	--border-subtle: #4c1114;
+	--accent-main: #2e9e66;
+	--accent-dark: #1b6641;
+	--accent-hover: #248253;
+	--accent-soft: #86efac;
+	--border-soft: #224735;
+	--border-subtle: #1a3829;
 
-	--gold-main: #facc15;
-	--gold-soft: #fef08a;
+	--gold-main: #eab308;
+	--gold-soft: #fde047;
 
-	--text-main: #f4f4f6;
-	--text-muted: #a1a1aa;
+	--text-main: #f0f5f3;
+	--text-muted: #98a8a2;
 }
+
+/* Fuuuuuuuck. */
+/* TODO: Make some material me colour palette type shit. */
 
 * { box-sizing: border-box; }
 
@@ -63,7 +66,7 @@ a:hover {
 ::-webkit-scrollbar-thumb { background: var(--accent-dark); border-radius: 6px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent-main); }
 html {
-	scrollbar-color: #991b1b transparent;
+	scrollbar-color: #1b6641 transparent;
 	scrollbar-width: thin;
 }
 
@@ -98,7 +101,7 @@ html {
 .banner-overlay {
 	position: absolute;
 	inset: 0;
-	background: linear-gradient(90deg, rgba(15, 14, 17, 0.88) 0%, rgba(15, 14, 17, 0.35) 55%, rgba(15, 14, 17, 0.1) 100%);
+	background: linear-gradient(90deg, rgba(12, 16, 15, 0.88) 0%, rgba(12, 16, 15, 0.35) 55%, rgba(12, 16, 15, 0.1) 100%);
 	display: flex;
 	align-items: center;
 	padding: 0 20px;
@@ -170,7 +173,7 @@ html {
 .nav-link:hover,
 .nav-trigger:hover,
 .nav-item:hover > .nav-trigger {
-	background: rgba(224, 49, 49, 0.14);
+	background: rgba(46, 158, 102, 0.14);
 	color: var(--gold-soft);
 }
 
@@ -210,7 +213,7 @@ html {
 }
 
 .dropdown a:hover {
-	background: rgba(224, 49, 49, 0.18);
+	background: rgba(46, 158, 102, 0.18);
 	color: var(--gold-soft);
 }
 
@@ -363,7 +366,7 @@ select:hover {
 select:focus {
 	outline: none;
 	border-color: var(--accent-main);
-	box-shadow: 0 0 0 2px rgba(224, 49, 49, 0.25);
+	box-shadow: 0 0 0 2px rgba(46, 158, 102, 0.25);
 }
 
 select:disabled {
@@ -419,7 +422,7 @@ input[type="checkbox"]:hover {
 
 input[type="checkbox"]:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 2px rgba(224, 49, 49, 0.3);
+	box-shadow: 0 0 0 2px rgba(46, 158, 102, 0.3);
 }
 
 /* radio buttons */
@@ -465,7 +468,7 @@ input[type="radio"]:hover {
 
 input[type="radio"]:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(224, 49, 49, 0.3);
+  box-shadow: 0 0 0 2px rgba(46, 158, 102, 0.3);
 }
 
 input[type="radio"]:disabled {

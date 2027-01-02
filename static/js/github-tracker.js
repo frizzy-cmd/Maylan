@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {	const commitContaine
 				<span>Date: ${formattedDate}</span><br>
 				<span>ShortSHA: <code>#${shortSha}</code></span> | 
 				<span>Commit: <em>"${message}"</em></span> |
-				<span>Build: <strong>122</strong></span>
+				<span>Build: <strong>123</strong></span>
 			</div>
 		`;
 	} catch (e) {

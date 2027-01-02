@@ -80,7 +80,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
 		if (type === 'default') {
 			wpPreview.style.backgroundImage = 'none';
-			wpPreview.textContent = 'Solid Color (' + theme + ')';
+			// wpPreview.textContent = 'Solid Color (' + theme + ')';
+			wpPreview.textContent = 'Solid Color';
 		} else if (type === 'auto') {
 			var autoWp = 'static/img/wallpaper/barrensWP.jpg';
 			if (theme === 'theme-refuge') autoWp = 'static/img/wallpaper/refugeWP.jpg';
