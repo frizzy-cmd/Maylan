@@ -82,7 +82,9 @@ html {
 
 .banner-wrap {
     position: relative;
-    aspect-ratio: 1160 / 210; /* or try 16 / 3 or 4 / 1 */
+    aspect-ratio: 1160 / 210;
+	/* fuuuuuuuuuuuuck. idk what to try. */
+	/* OK. 1160x210 is the deal i guess */
     min-height: 110px; /* ensures avatar still fits on mobile */
     overflow: hidden;
     border-radius: 6px 6px 0 0;
@@ -96,7 +98,6 @@ html {
     object-position: center; /* centers whatever image you upload */
     display: block;
 }
-
 
 .banner-overlay {
 	position: absolute;

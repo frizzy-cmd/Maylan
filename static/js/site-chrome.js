@@ -72,7 +72,7 @@
 	var wrap = document.createElement('div');
 	wrap.innerHTML =
 		'<header class="site-header"><div class="banner-wrap">' +
-		'<img src="/static/img/banner.gif" alt="" class="banner-img" onerror="this.style.display=\'none\'">' +
+		'<img src="/static/img/banner.png" alt="" class="banner-img" onerror="this.style.display=\'none\'">' +
 		'<div class="banner-overlay"><a href="/" class="banner-brand">' +
 		'<img src="https://pfp.teaa.workers.dev" alt="Maylan" class="banner-avatar">' +
 		'<div><h1 class="banner-title">Maylan&#39;s Homepage</h1><p class="banner-sub"></p></div>' +
